@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>직산초 공유 자료</title>
+<link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="직산초 공유자료"><meta name="theme-color" content="#1f5fae">
+<meta name="claude:search" content="학교 교직원용 공유 자료 바로가기 앱. 큰 글씨 버튼을 누르면 구글 시트와 드라이브 자료가 바로 열린다. 검색창으로 자료를 찾을 수 있는 모바일 링크 모음.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1a1a1a;--line:#1f5fae}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Nanum Gothic","Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+.top{border-bottom:4px double var(--line);padding:18px 14px 12px;text-align:center}
+.top .sc{display:inline-block;border:2px solid var(--line);color:var(--line);font-weight:800;font-size:14px;padding:2px 10px;letter-spacing:2px}
+.top h1{margin:8px 0 2px;font-size:34px;font-weight:800;letter-spacing:-1px}
+.top p{margin:0;font-size:14px;color:#666}
+main{max-width:640px;margin:0 auto;padding:12px 14px 30px}
+input{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid #999;border-radius:0;background:#fafafa}
+input:focus{outline:2px solid var(--line)}
+h2{font-size:17px;margin:22px 0 10px;padding:0 0 6px;border-bottom:1px solid var(--ink);display:flex;gap:6px;align-items:center}
+h2::before{content:"■";color:var(--line);font-size:13px}
+.g{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+a.ic{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1.5px solid #333;background:#fff;min-height:0}
+.sq{display:flex;align-items:center;justify-content:space-between;color:#fff;font-weight:800;font-size:22px;padding:10px 12px;border-bottom:1.5px solid #333}
+.sq i{font-style:normal;background:#fff;color:#c0392b;border:1.5px solid #c0392b;font-size:13px;padding:0 5px}
+a.ic span.l{padding:10px 12px 4px;font-size:19px;font-weight:700;line-height:1.35;word-break:keep-all}
+a.ic small{padding:0 12px 10px;font-size:14px;color:#555;line-height:1.4;word-break:keep-all;border-top:1px dashed #bbb;margin:auto 12px 0;padding:6px 0 10px}
+a.ic:active{background:#f3f3ee}
+a.ic:focus-visible{outline:3px solid var(--line);outline-offset:2px}
+.logo{display:block;margin:0 auto 10px;width:120px;height:auto}
+.cal{border:1.5px solid #333;margin:16px 0 4px}
+.ch{display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #333;background:var(--line);color:#fff}
+.ch b{font-size:21px}
+.ch button{font:inherit;font-size:22px;font-weight:800;background:none;border:0;color:#fff;width:52px;height:48px}
+.ch button:disabled{opacity:.3}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cg div{border-right:1px solid #ccc;border-bottom:1px solid #ccc;min-height:50px;padding:3px 3px 4px;font-size:14px;text-align:center}
+.cg div:nth-child(7n){border-right:0}
+.cg .w{min-height:0;font-weight:700;background:#f2f2ee;font-size:13px;padding:4px 0}
+.cg .su{color:#c0392b}.cg .sa{color:#1f5fae}
+.cg .o{background:#fafafa}
+.cg .td{outline:2px solid #111;outline-offset:-2px;font-weight:800}
+.dots{display:flex;justify-content:center;gap:3px;margin-top:3px;flex-wrap:wrap}
+.dots i{width:7px;height:7px;border-radius:50%}
+.cg div[data-d]{cursor:pointer}.cg .sel{background:#e3edf9}
+.lh{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1.5px solid #333;border-top:1.5px solid #333;background:#f2f2ee}
+.lh b{font-size:17px}.lh button{font:inherit;font-size:14px;min-height:36px;padding:0 10px;border:1px solid #333;background:#fff}
+.ev{list-style:none;margin:0;padding:0}
+.ev li{display:flex;gap:10px;padding:9px 10px;border-bottom:1px dashed #bbb;font-size:16px;line-height:1.4;word-break:keep-all}
+.ev li:last-child{border-bottom:0}
+.ev .d{flex:none;width:5.6em;font-weight:700}
+.ev .k{flex:none;font-size:12px;color:#fff;padding:1px 5px;height:fit-content;margin-top:2px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:#555;margin:6px 0 0}
+.lg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;background:var(--c)}
+.note{margin-top:26px;border:1px solid #bbb;background:#f6f6f1;padding:10px 12px;font-size:14px;color:#444}
+.note b{color:#c0392b}
+.note a{color:inherit}
+</style></head><body>
+<div class="top"><img class="logo" src="logo.png" alt="직산초등학교 교표"><span class="sc">직산초등학교</span><h1>공유 자료 모음</h1><p>2026. 12. 18. 기준</p></div>
+<main>
+<h2>학사일정·주요업무 달력</h2><p style="margin:-4px 0 0;font-size:14px;color:#555">날짜를 누르면 그날 일정이 나와요.</p>
+<div class="cal"><div class="ch"><button type="button" id="pv" aria-label="이전 달">‹</button><b id="mt"></b><button type="button" id="nx" aria-label="다음 달">›</button></div><div class="cg" id="cg"></div><div class="lh"><b id="lt"></b><button type="button" id="al"></button></div><ul class="ev" id="ev"></ul></div>
+<div class="lg" id="lg"></div>
+<div style="height:8px"></div>
+<input id="q" type="search" placeholder="자료 이름으로 찾기" aria-label="자료 찾기">
+<div id="list"></div>
+<div class="note">원본: <a href="https://docs.google.com/spreadsheets/d/1LUGAbgt1sDHtnXckc9CM-mPg9amiLnFJX7trOESigWE/edit">2026 직산초 공유 자료 모음</a></div>
+</main>
+<script>
+{
+const S='https://docs.google.com/spreadsheets/d/',M=S+'1LUGAbgt1sDHtnXckc9CM-mPg9amiLnFJX7trOESigWE/edit';
+const D=[
+['학교 업무','2026 직산초 주간 주요업무 추진 계획',S+'12MjjKGkFu47zWugMN__SRzeKIENyqOsSSLrW81Y4VRo/edit','주간 업무 확인',0],
+['시간표','2026 직산초 교육과정 시간표',S+'1SNHgKncv5ZUb3DsS3A0ftfgCRHWaS3NK5VR1K0WSXOg/edit','전담·특별실·학급별 시간표, 일과 시정',0],
+['통학버스','2026 통학차량 이용 명단',S+'15iJ7EICaGHFY1MGv6tdZC13mnBgTrTRfHCA5_xscUZo/edit','겨울방학 최신 운행 시간·탑승 명단 탭 포함',1],
+['통학버스','2027학년도 통학차량 이용 조사',S+'160LLVh2tNsJ_ZqMqNzQs52NWU_pkDmvvYOXQXIDB1kk/edit','2027학년도',1],
+['분리지도','개별학생교육지원 분리지도 수당 집계',S+'1kcWy4oe2arRRk5lwJAlm7LfBNfM-2tTPZxJjoQdRbOY/edit','빈 줄에 입력하면 자동 집계',1],
+['연수','2026년 법정 의무 연수 수합 자료',S+'1IdhxvqZ7kLeDvogKN1a6Kt9zgRxZ69GJL5icLAco_h4/edit','연수 이수번호 입력',0],
+['컴퓨터 업체','2026 직산초 정보화기기 유지보수',S+'1vGKsy_cmCfokMeCW_8yc8n1_RzDOgLApwt69BFRA5G8/edit','정기 방문 월요일, 긴급 시 엘림네트웍스 010-4859-6818',0],
+['학생 명렬','2026학년도 학생명렬부',S+'1S00G_sTtl8a0N8-U4EZNEllpvpJL9uWPDo_dm-Ek22c/edit','2학년·3학년 전출입 반영, 필요한 교사만 개별 공유',1],
+['비상연락망','2026 교직원 비상연락망','https://drive.google.com/file/d/1r6GJ2rgukfX_ByYLkJbwNHQyqzeqUXin/view','10. 1. 기준',1],
+['태블릿','2026 직산초 태블릿 관리',S+'11G4XAw0cr_VqRnYRKO6fh5rctdRL1LlARrGCBTHiFdI/edit','',0],
+['사이트 계정','2026 직산초 사이트 계정',S+'1qtIS46o57JEiphbJ5kn64380zW8hsr1LqDVFz-2zDwo/edit','12. 17. 아이스크림몰 비밀번호 변경 반영',1],
+['학년말 행사','12월 학생자치회 행사·전교학생회 선거 안내',M+'#gid=826253793','행사 끝나면 삭제',0],
+['방학 계획','2026학년도 겨울방학 운영 계획',S+'1A1VutKPMI6yqNMx6mzQxsuSyusOkeRgbhZPRMNQT9Zo/edit?gid=0#gid=0','교육활동 및 동정표, 각종 복무 계획, 41조 연수 계획 입력',0],
+['학사일정','2027학년도 학사일정(가안)',M+'#gid=2027001','월별 수업일수 포함',0],
+['방과후','2027 방과후 프로그램 교실 사용 시간표(가안)',M+'#gid=2027002','통학버스·점심시간 포함',0]
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const IC=['업무','시간표','버스','조사','분리','연수','PC','명렬','연락','태블릿','계정','행사','방학','학사','방과후'];
+const CO=['#2d5a3d','#1f6fb2','#e08a00','#c46a00','#7a4fa0','#00897b','#455a64','#5d4037','#c0392b','#0277bd','#37474f','#d81b60','#3949ab','#2e7d32','#ef6c00'];
+const GR=[['일정·행사',[1,11,12,13,14]],['업무·연수',[0,5,4]],['학생·통학',[2,3,7,8]],['기기·계정',[6,9,10]]];
+const q=document.getElementById('q'),L=document.getElementById('list');
+function draw(){
+  const k=q.value.trim();
+  const h=GR.map(([t,ix])=>{const it=ix.filter(i=>!k||D[i].join(' ').includes(k));return it.length?`<h2>${e(t)}</h2><div class="g">${it.map(i=>{const d=D[i];return `<a class="ic" href="${e(d[2])}" target="_blank" rel="noopener"><span class="sq" style="background:${CO[i]}">${e(IC[i])}</span><span class="l">${e(d[1])}</span>${d[3]?`<small>${e(d[3])}</small>`:''}</a>`}).join('')}</div>`:''}).join('');
+  L.innerHTML=h||'<p>찾는 자료가 없습니다.</p>';
+}
+q.addEventListener('input',draw);
+const KC={'공휴일':'#c0392b','학교행사':'#1f5fae','방학':'#2e7d32','재량휴업일':'#e08a00','12월 행사':'#7a4fa0','업무':'#455a64'};
+const EV=[
+['2026-12-01',0,'업무','과학교육원 초청 특강 참석(교장, 14:30~)'],
+['2026-12-01',0,'업무','영양수업(3학년, 5교시)'],
+['2026-12-03',0,'업무','학교폭력 예방 문화예술공연(인형극)(1~6학년, 10:30~11:10, 체육관)'],
+['2026-12-03',0,'업무','전보업무 지원단 실행연수(교장, 13:00~)'],
+['2026-12-04',0,'업무','책심키움 주간 운영 정산, 보고서 제출 기한'],
+['2026-12-04',0,'업무','영양수업(4학년, 3교시)'],
+['2026-12-07',0,'업무','가정폭력예방 교육주간'],
+['2026-12-07',0,'업무','초등교장 전문적학습공동체'],
+['2026-12-07',0,'업무','특수학급 소프트웨어 교육(1,2교시 하랑반, 3,4교시 해솔반)'],
+['2026-12-07',0,'업무','초등교육공무원 인사업무 담당자 연수(교감)'],
+['2026-12-08',0,'업무','2027 충남 참학력 교육과정 이해 연수(교감 오전, 교무 오후)'],
+['2026-12-08',0,'업무','영양수업(3학년, 5교시)'],
+['2026-12-08',0,'업무','경로당 방문(14:20~, 김여진)'],
+['2026-12-09',0,'업무','특수학급 찾아오는 원예체험교육(1,2교시)'],
+['2026-12-10',0,'업무','교육과정평가회(14:30~)'],
+['2026-12-11',0,'업무','교통안전교육(4,5,6학년, 1,2,3교시, 학급)'],
+['2026-12-14',0,'업무','영양수업(5학년, 1,2교시)'],
+['2026-12-14',0,'업무','특수학급 소프트웨어 교육'],
+['2026-12-14',0,'업무','천안인사지원단 협의회(교장, 15:00~)'],
+['2026-12-14',0,'업무','잔반줄이기 지구지킴이챌린지 이벤트 주간(14~18일)'],
+['2026-12-15',0,'업무','두드림학교 정서함양체험 쿠키만들기(14:30~)'],
+['2026-12-15',0,'업무','영양수업(6학년, 1,2교시)'],
+['2026-12-15',0,'업무','온글 플랫폼 공개회 참석(학교장, 08:30~)'],
+['2026-12-15',0,'업무','천안인사지원단 협의회(교장, 15:00~)'],
+['2026-12-15',0,'업무','학생맞춤통합지원협의회(14:30~)'],
+['2026-12-16',0,'업무','전문적학습공동체 AI 활용 질문중심수업 및 서·논술형 평가의 이해 연수(14:30~16:30)'],
+['2026-12-16',0,'업무','천안인사지원단 협의회(교장, 15:00~)'],
+['2026-12-17',0,'업무','천안인사지원단 협의회(교장, 15:00~)'],
+['2026-12-18',0,'업무','천안인사지원단 협의회(교장, 15:00~)'],
+['2026-12-21',0,'업무','특수학급 소프트웨어 교육'],
+['2026-12-21',0,'업무','가정폭력예방 교직원 연수(13:40~)'],
+['2026-12-23',0,'업무','학생인권교육 교직원 연수(13:40~14:40)'],
+['2026-12-24',0,'업무','방과후 프로그램 운영 종료'],
+['2026-12-28',0,'업무','겨울방학 전 안전교육주간'],
+['2026-12-28',0,'업무','신입생 예비소집일(14:30, 1-1교실)'],
+['2026-12-28',0,'업무','특수학급 소프트웨어 교육'],
+['2026-12-29',0,'업무','3,4학년 6교시 → 5교시'],
+['2026-12-30',0,'업무','전직원 연수 및 협의회(13:50)'],
+['2026-12-31',0,'업무','종업식'],
+['2026-12-31',0,'업무','졸업식'],
+['2027-01-04',0,'업무','겨울방학 돌봄교실 운영(~2. 23., 35일간)'],
+['2027-01-15',0,'업무','생기부 대면 컨설팅 참석(교무, 10:20~11:10)'],
+['2027-02-17',0,'업무','함께 만드는 교육과정 운영 주간'],
+['2027-01-01',0,'공휴일','신정'],
+['2027-02-07',0,'공휴일','설날'],
+['2026-12-21','2026-12-22','12월 행사','전교학생회 선거운동'],
+['2026-12-23',0,'12월 행사','합동소견 발표회(1교시)·투표(2교시)·개표(6교시)'],
+['2026-12-24',0,'12월 행사','크리스마스 장기자랑(1,2교시, 강당)'],
+['2026-12-25',0,'공휴일','성탄절'],
+['2026-12-30',0,'12월 행사','인생네컷(1~5교시, 웰컴홀)'],
+['2026-12-31',0,'12월 행사','커피차(09:00~11:30, 웰컴홀 앞)'],
+['2027-03-01',0,'공휴일','삼일절'],
+['2027-03-02',0,'학교행사','입학식(1학년), 시업식 및 학교교육과정설명회(2~6학년)'],
+['2027-03-09',0,'학교행사','1학기 학급 임원 선거(2~6학년)'],
+['2027-03-10',0,'학교행사','기초학력 진단검사(2~6학년)'],
+['2027-04-30',0,'학교행사','체육대회'],
+['2027-05-01',0,'공휴일','노동절'],
+['2027-05-03',0,'공휴일','대체공휴일'],
+['2027-05-04',0,'재량휴업일','학교장 재량휴업일'],
+['2027-05-05',0,'공휴일','어린이날'],
+['2027-05-13',0,'공휴일','부처님오신날'],
+['2027-06-03','2027-06-04','학교행사','수련활동'],
+['2027-06-06',0,'공휴일','현충일'],
+['2027-07-17',0,'공휴일','제헌절'],
+['2027-07-19',0,'공휴일','대체공휴일'],
+['2027-07-20',0,'학교행사','2학기 학급 임원 선거(2~6학년)'],
+['2027-07-22',0,'학교행사','여름방학식'],
+['2027-07-23','2027-08-18','방학','여름방학(27일)'],
+['2027-08-15',0,'공휴일','광복절'],
+['2027-08-16',0,'공휴일','대체공휴일'],
+['2027-08-19',0,'학교행사','개학식'],
+['2027-09-13','2027-09-17','재량휴업일','학교장 재량휴업일(추석연휴 9. 14.~9. 16. 포함)'],
+['2027-10-03',0,'공휴일','개천절'],
+['2027-10-04',0,'공휴일','대체공휴일'],
+['2027-10-09',0,'공휴일','한글날'],
+['2027-10-11',0,'공휴일','대체공휴일'],
+['2027-10-29',0,'학교행사','학부모 공개수업'],
+['2027-12-25',0,'공휴일','성탄절'],
+['2027-12-27',0,'공휴일','대체공휴일'],
+['2027-12-29',0,'학교행사','2028학년도 전교 임원 선거(2~6학년)'],
+['2028-01-01',0,'공휴일','신정'],
+['2028-01-05',0,'학교행사','졸업식(5·6학년), 종업식(1~5학년)'],
+['2028-01-06','2028-02-29','방학','겨울방학(55일)'],
+['2028-01-26','2028-01-28','공휴일','설연휴']
+];
+const SD={'2027-3':22,'2027-4':22,'2027-5':17,'2027-6':22,'2027-7':15,'2027-8':9,'2027-9':17,'2027-10':19,'2027-11':22,'2027-12':22,'2028-1':3,'2028-2':0};
+const P=x=>{const[a,b,c]=x.split('-').map(Number);return new Date(a,b-1,c)};
+const K=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const DAY={};
+EV.forEach(ev=>{const a=P(ev[0]),b=ev[1]?P(ev[1]):a;for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1))(DAY[K(d)]??=[]).push(ev)});
+const MIN=[2026,11],MAX=[2028,1],T=new Date();
+let cy=T.getFullYear(),cm=T.getMonth(),sel=0,all=false;
+if(cy*12+cm<MIN[0]*12+MIN[1])[cy,cm]=MIN;if(cy*12+cm>MAX[0]*12+MAX[1])[cy,cm]=MAX;
+if(cy==T.getFullYear()&&cm==T.getMonth())sel=T.getDate();
+function cal(){
+  document.getElementById('mt').textContent=cy+'. '+(cm+1)+'.'+(SD[cy+'-'+(cm+1)]!=null?'  수업 '+SD[cy+'-'+(cm+1)]+'일':'');
+  const f=new Date(cy,cm,1).getDay(),n=new Date(cy,cm+1,0).getDate();
+  let h='일월화수목금토'.split('').map((w,i)=>`<div class="w ${i==0?'su':i==6?'sa':''}">${w}</div>`).join('');
+  for(let i=0;i<f;i++)h+='<div class="o"></div>';
+  for(let d=1;d<=n;d++){const dt=new Date(cy,cm,d),es=DAY[K(dt)]||[],w=dt.getDay(),hol=es.some(e=>e[2]=='공휴일');
+    h+=`<div data-d="${d}" class="${w==0||hol?'su':w==6?'sa':''}${K(dt)==K(T)?' td':''}${sel==d?' sel':''}">${d}<span class="dots">${es.map(e=>`<i style="background:${KC[e[2]]}"></i>`).join('')}</span></div>`}
+  h+='<div class="o"></div>'.repeat((7-(f+n)%7)%7);
+  document.getElementById('cg').innerHTML=h;
+  const lo=sel&&!all?new Date(cy,cm,sel):new Date(cy,cm,1),hi=sel&&!all?lo:new Date(cy,cm+1,0);
+  const ms=EV.slice().sort((a,b)=>P(a[0])-P(b[0])).filter(ev=>{const a=P(ev[0]),b=ev[1]?P(ev[1]):a;return a<=hi&&b>=lo});
+  document.getElementById('lt').textContent=sel&&!all?(cm+1)+'. '+sel+'.('+'일월화수목금토'[lo.getDay()]+') 일정':(cm+1)+'월 전체 일정';
+  document.getElementById('al').textContent=all?'날짜별로 보기':'이 달 전체 보기';
+  document.getElementById('ev').innerHTML=ms.map(ev=>{const a=P(ev[0]),b=ev[1]?P(ev[1]):0;const t=(a.getMonth()+1)+'. '+a.getDate()+'.'+(b?'~'+(b.getMonth()!=a.getMonth()?(b.getMonth()+1)+'. ':'')+b.getDate()+'.':'');
+    return `<li><span class="d">${t}</span><span class="k" style="background:${KC[ev[2]]}">${e(ev[2]=='12월 행사'?'자치회':ev[2]=='업무'?'업무':ev[2])}</span><span>${e(ev[3])}</span></li>`}).join('')||'<li>일정이 없습니다.</li>';
+  document.getElementById('pv').disabled=cy*12+cm<=MIN[0]*12+MIN[1];
+  document.getElementById('nx').disabled=cy*12+cm>=MAX[0]*12+MAX[1];
+}
+document.getElementById('pv').addEventListener('click',()=>{cm--;if(cm<0){cm=11;cy--}sel=0;all=true;cal()});
+document.getElementById('nx').addEventListener('click',()=>{cm++;if(cm>11){cm=0;cy++}sel=0;all=true;cal()});
+document.getElementById('lg').innerHTML=Object.entries(KC).map(([k,c])=>`<span style="--c:${c}">${k=='12월 행사'?'학생자치회 행사':k=='업무'?'주요업무':k}</span>`).join('');
+document.getElementById('cg').addEventListener('click',ev=>{const c=ev.target.closest('[data-d]');if(c){sel=+c.dataset.d;all=false;cal()}});
+document.getElementById('al').addEventListener('click',()=>{all=!all;if(!all&&!sel)sel=1;cal()});
+cal();
+
+addEventListener('claude:export',ev=>ev.detail.setRows('#list',D.map((d,i)=>({순:i+1,구분:d[0],자료명:d[1],링크:d[2],비고:d[3]}))));
+draw();
+}
+</script>
+</body></html>
