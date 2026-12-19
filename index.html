@@ -350,7 +350,7 @@ const _cal3=cal;cal=function(){_cal3();week();srch()};
   const SY=[['●','근무'],['◎','출장'],['-','근무지외 연수'],['★','국외 연수'],['♣','연가']],st=[];
   for(const r of R){const m=(r[1]||'').trim().match(/^(\d{1,2})\.\s*(\d{1,2})\.?$/);if(!m||!hr)continue;const mo=+m[1],y=mo<=2?Y+1:Y;
     const k=y+'-'+String(mo).padStart(2,'0')+'-'+String(+m[2]).padStart(2,'0'),g={};
-    for(let c=4;c<r.length;c++){const v=(r[c]||'').trim();if(!v||!NM[c])continue;const sy=SY.find(([a])=>v.startsWith(a));const lab=sy?sy[1]:v;const det=sy?v.slice(1).trim():'';(g[lab]??=[]).push(NM[c]+(det?'('+det+')':''))}
+    for(let c=4;c<r.length;c++){const v=(r[c]||'').trim();if(!v||!NM[c])continue;const sy=SY.find(([a])=>v.startsWith(a));const lab=sy?sy[1]:v;const det=sy&&sy[0]!='★'?v.slice(1).trim():'';(g[lab]??=[]).push(NM[c]+(det?'('+det+')':''))}
     const t=SY.map(([,l])=>l).filter(l=>g[l]).map(l=>l+': '+g[l].join(', ')).join(' / ');if(t)st.push([k,0,'근무',t]);}
   if(!raw.length&&!st.length)return;
   const add=[...st];
