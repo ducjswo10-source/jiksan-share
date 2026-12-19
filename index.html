@@ -69,7 +69,7 @@ a.ic:focus-visible{outline:3px solid var(--line);outline-offset:2px}
 <script>
 {
 const S='https://docs.google.com/spreadsheets/d/',M=S+'1LUGAbgt1sDHtnXckc9CM-mPg9amiLnFJX7trOESigWE/edit';
-const D=[
+let D=[
 ['학교 업무','2026 직산초 주간 주요업무 추진 계획',S+'12MjjKGkFu47zWugMN__SRzeKIENyqOsSSLrW81Y4VRo/edit','주간 업무 확인',0],
 ['시간표','2026 직산초 교육과정 시간표',S+'1SNHgKncv5ZUb3DsS3A0ftfgCRHWaS3NK5VR1K0WSXOg/edit','전담·특별실·학급별 시간표, 일과 시정',0],
 ['통학버스','2026 통학차량 이용 명단',S+'15iJ7EICaGHFY1MGv6tdZC13mnBgTrTRfHCA5_xscUZo/edit','겨울방학 최신 운행 시간·탑승 명단 탭 포함',1],
@@ -87,13 +87,16 @@ const D=[
 ['방과후','2027 방과후 프로그램 교실 사용 시간표(가안)',M+'#gid=2027002','통학버스·점심시간 포함',0]
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const IC=['업무','시간표','버스','조사','분리','연수','PC','명렬','연락','태블릿','계정','행사','방학','학사','방과후'];
-const CO=['#2d5a3d','#1f6fb2','#e08a00','#c46a00','#7a4fa0','#00897b','#455a64','#5d4037','#c0392b','#0277bd','#37474f','#d81b60','#3949ab','#2e7d32','#ef6c00'];
-const GR=[['업무·연수',[0,5,4]],['일정·행사',[1,11,12,13,14]],['학생·통학',[2,3,7,8]],['기기·계정',[6,9,10]]];
+const SH={'학교 업무':'업무','통학버스':'버스','분리지도':'분리','컴퓨터 업체':'PC','학생 명렬':'명렬','비상연락망':'연락','사이트 계정':'계정','학년말 행사':'행사','방학 계획':'방학','학사일정':'학사'};
+const CC={'학교 업무':'#2d5a3d','시간표':'#1f6fb2','통학버스':'#e08a00','분리지도':'#7a4fa0','연수':'#00897b','컴퓨터 업체':'#455a64','학생 명렬':'#5d4037','비상연락망':'#c0392b','태블릿':'#0277bd','사이트 계정':'#37474f','학년말 행사':'#d81b60','방학 계획':'#3949ab','학사일정':'#2e7d32','방과후':'#ef6c00'};
+const XC=['#6d4c41','#00838f','#8e24aa','#558b2f','#f4511e','#546e7a'];
+const GM=[['업무·연수',['학교 업무','연수','분리지도']],['일정·행사',['시간표','학년말 행사','방학 계획','학사일정','방과후']],['학생·통학',['통학버스','학생 명렬','비상연락망']],['기기·계정',['컴퓨터 업체','태블릿','사이트 계정']]];
 const q=document.getElementById('q'),L=document.getElementById('list');
+const col=c=>CC[c]||XC[[...c].reduce((a,x)=>a+x.charCodeAt(0),0)%XC.length];
 function draw(){
-  const k=q.value.trim();
-  const h=GR.map(([t,ix])=>{const it=ix.filter(i=>!k||D[i].join(' ').includes(k));return it.length?`<h2>${e(t)}</h2><div class="g">${it.map(i=>{const d=D[i];return `<a class="ic" href="${e(d[2])}" target="_blank" rel="noopener"><span class="sq" style="background:${CO[i]}">${e(IC[i])}</span><span class="l">${e(d[1])}</span>${d[3]?`<small>${e(d[3])}</small>`:''}</a>`}).join('')}</div>`:''}).join('');
+  const k=q.value.trim(),used=new Set(GM.flatMap(g=>g[1]));
+  const gs=[...GM.map(([t,cs])=>[t,D.filter(d=>cs.includes(d[0]))]),['기타',D.filter(d=>!used.has(d[0]))]];
+  const h=gs.map(([t,ds])=>{const it=ds.filter(d=>!k||d.join(' ').includes(k));return it.length?`<h2>${e(t)}</h2><div class="g">${it.map(d=>`<a class="ic" href="${e(d[2])}" target="_blank" rel="noopener"><span class="sq" style="background:${col(d[0])}">${e(SH[d[0]]||d[0])}</span><span class="l">${e(d[1])}</span>${d[3]?`<small>${e(d[3])}</small>`:''}</a>`).join('')}</div>`:''}).join('');
   L.innerHTML=h||'<p>찾는 자료가 없습니다.</p>';
 }
 q.addEventListener('input',draw);
@@ -219,11 +222,16 @@ document.getElementById('lg').innerHTML=Object.entries(KC).map(([k,c])=>`<span s
 const WS='12MjjKGkFu47zWugMN__SRzeKIENyqOsSSLrW81Y4VRo',LOADED={};
 function csv(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!='\r')f+=c}r.push(f);R.push(r);return R}
 function items(t){const o=[];t.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{if(/^[-·]/.test(x)||!o.length)o.push(x.replace(/^[-·\s]+/,''));else if(/^[(（]/.test(x))o[o.length-1]+=' '+x;else o.push(x)});return o.filter(x=>x&&!/장기자랑|합동소견|인생네컷|^성탄절$|^신정$|^설날$/.test(x))}
+async function grab(id,gid,name){
+  for(const u of [gid!=null?`https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=${gid}`:null,`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(name)}`].filter(Boolean)){
+    try{const r=await fetch(u);if(r.ok){const t=await r.text();if(!/^\s*</.test(t))return csv(t)}}catch(e){}
+  }
+  throw 0;
+}
 async function loadWork(y,m){
   const k=y+'-'+(m+1);if(LOADED[k])return;LOADED[k]=1;
   try{
-    const r=await fetch(`https://docs.google.com/spreadsheets/d/${WS}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(y+'년 '+(m+1)+'월 업무계획')}`);
-    if(!r.ok)return;const R=csv(await r.text());
+    const R=await grab(WS,typeof GID!='undefined'?GID[y+'-'+(m+1)]:null,y+'년 '+(m+1)+'월 업무계획');
     if(!R.some(x=>x[0]=='일'&&x.includes('토')))return;
     const add=[];let cur=null;
     for(const row of R){
@@ -238,12 +246,49 @@ async function loadWork(y,m){
     for(const key in DAY)delete DAY[key];
     EV.forEach(ev=>{const a=P(ev[0]),b=ev[1]?P(ev[1]):a;for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1))(DAY[K(d)]??=[]).push(ev)});
     if(cy==y&&cm==m)cal();
-    document.getElementById('sync').textContent='업무 일정은 시트에서 바로 불러왔어요.';
+    ok.push('업무 일정');said();
   }catch(e){}
 }
 const _cal=cal;cal=function(){_cal();loadWork(cy,cm)};
 const GID={'2026-3':1562926098,'2026-4':217137967,'2026-5':1139252373,'2026-6':1484507540,'2026-7':393562823,'2026-8':1336914859,'2026-9':1986663912,'2026-10':633408646,'2026-11':1843786300,'2026-12':470732032,'2027-1':1658038595,'2027-2':378041419,'2027-3':1906659847};
 const _cal2=cal;cal=function(){_cal2();const g=GID[cy+'-'+(cm+1)],b=document.getElementById('wb');b.href=`https://docs.google.com/spreadsheets/d/${WS}/edit`+(g?`#gid=${g}`:'');b.textContent='✎ '+(cm+1)+'월 업무계획 입력하기'};
+
+/* 공유 자료 모음 시트(목록·12월 행사·학사일정)도 열 때마다 바로 읽어 옴 */
+const MS='1LUGAbgt1sDHtnXckc9CM-mPg9amiLnFJX7trOESigWE';
+const MG={'시트1':1998882437,'12월 행사':826253793,'2027 학사일정(가안)':2027001};
+const gv=n=>grab(MS,MG[n],n);
+const KN=Object.fromEntries(D.map(d=>[d[1],d[2]]));
+const TY=['공휴일','학교행사','방학','재량휴업일'];
+function rebuild(){for(const key in DAY)delete DAY[key];EV.forEach(ev=>{const a=P(ev[0]),b=ev[1]?P(ev[1]):a;for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1))(DAY[K(d)]??=[]).push(ev)});cal()}
+const ok=[];const said=()=>{document.getElementById('sync').textContent=ok.join('·')+' 내용은 시트에서 바로 불러왔어요.'};
+(async()=>{try{
+  const R=await gv('시트1'),nd=[];
+  for(const r of R){if(!/^\d+$/.test((r[0]||'').trim())||!r[2])continue;const u=(r[3]||'').trim();nd.push([r[1].trim(),r[2].trim(),/^https?:\/\//.test(u)?u:(KN[r[2].trim()]||M),(r[4]||'').trim(),0])}
+  if(nd.length){D=nd;draw();ok.push('자료 목록');said()}
+}catch(e){}})();
+(async()=>{try{
+  const R=await gv('2027 학사일정(가안)'),add=[],sd={};
+  const dt=(t,yd)=>{const m=t.match(/(?:(\d{4})\.\s*)?(\d{1,2})\.\s*(\d{1,2})\./);if(!m)return null;const mo=+m[2],y=m[1]?+m[1]:(mo>=3?yd:yd+1);return y+'-'+String(mo).padStart(2,'0')+'-'+String(+m[3]).padStart(2,'0')};
+  for(const r of R){
+    const a=(r[0]||'').trim();
+    if(/^\d{1,2}월$/.test(a)&&/^\d+$/.test((r[1]||'').trim())){const mo=+a.slice(0,-1);sd[(mo>=3?2027:2028)+'-'+mo]=+r[1];continue}
+    if(!TY.includes((r[1]||'').trim())||!r[2])continue;
+    const [x,y2]=a.split('~'),s1=dt(x,2027);if(!s1)continue;
+    const s2=y2?dt(y2,2027):0;
+    let t=r[2].trim();if(r[3]&&r[3].trim())t+='('+r[3].trim()+')';if(r[4]&&r[4].trim())t+=' '+r[4].trim();
+    add.push([s1,s2||0,r[1].trim(),t]);
+  }
+  if(add.length){for(let i=EV.length-1;i>=0;i--)if(TY.includes(EV[i][2])&&EV[i][0]>='2027-03-01')EV.splice(i,1);EV.push(...add);if(Object.keys(sd).length)Object.assign(SD,sd);rebuild();ok.push('학사일정');said()}
+}catch(e){}})();
+(async()=>{try{
+  const R=await gv('12월 행사'),add=[];let cur=null,on=false;
+  for(const r of R){const a=(r[0]||'').trim();
+    if(a=='날짜'){on=true;continue}if(!on)continue;if(!a&&!r[1]){if(add.length)break;continue}
+    if(a){const m=a.match(/(\d{1,2})\.\s*(\d{1,2})\.(?:.*~\s*(\d{1,2})\.\s*(\d{1,2})\.)?/);if(!m)break;cur=['2026-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0'),m[3]?'2026-'+m[3].padStart(2,'0')+'-'+m[4].padStart(2,'0'):0]}
+    if(cur&&r[1])add.push([cur[0],cur[1],'12월 행사',r[1].trim()+([r[2],r[3]].filter(x=>x&&x.trim()).length?'('+[r[2],r[3]].filter(x=>x&&x.trim()).join(', ')+')':'')]);
+  }
+  if(add.length){for(let i=EV.length-1;i>=0;i--)if(EV[i][2]=='12월 행사')EV.splice(i,1);EV.push(...add);rebuild();ok.push('12월 행사');said()}
+}catch(e){}})();
 document.getElementById('cg').addEventListener('click',ev=>{const c=ev.target.closest('[data-d]');if(c){sel=+c.dataset.d;all=false;cal()}});
 document.getElementById('al').addEventListener('click',()=>{all=!all;if(!all&&!sel)sel=1;cal()});
 cal();
