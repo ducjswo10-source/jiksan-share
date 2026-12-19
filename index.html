@@ -222,17 +222,32 @@ document.getElementById('lg').innerHTML=Object.entries(KC).map(([k,c])=>`<span s
 const WS='12MjjKGkFu47zWugMN__SRzeKIENyqOsSSLrW81Y4VRo',LOADED={};
 function csv(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!='\r')f+=c}r.push(f);R.push(r);return R}
 function items(t){const o=[];t.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{if(/^[-·]/.test(x)||!o.length)o.push(x.replace(/^[-·\s]+/,''));else if(/^[(（]/.test(x))o[o.length-1]+=' '+x;else o.push(x)});return o.filter(x=>x&&!/장기자랑|합동소견|인생네컷|^성탄절$|^신정$|^설날$/.test(x))}
+function hgrid(t){
+  const ent=x=>x.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(+n)).replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&');
+  const tb=t.slice(t.indexOf('<table'));const G=[],span={},L2={};G.links=L2;
+  (tb.match(/<tr[^>]*>[\s\S]*?<\/tr>/g)||[]).forEach((tr,ri)=>{const row=[];let c=0;
+    const fill=()=>{while(span[ri+','+c]!=null){row[c]='';c++}};
+    (tr.match(/<td[^>]*>[\s\S]*?<\/td>/g)||[]).forEach(td=>{fill();const cs=+(td.match(/colspan="(\d+)"/)||[0,1])[1],rs=+(td.match(/rowspan="(\d+)"/)||[0,1])[1];
+      row[c]=ent(td.replace(/^<td[^>]*>|<\/td>$/g,''));
+      const hm=td.match(/href="([^"]+)"/);if(hm){let u=hm[1].replace(/&amp;/g,'&');const q=u.match(/[?&]q=([^&]+)/);if(/google\.com\/url/.test(u)&&q)u=decodeURIComponent(q[1]);if(/^https?:/.test(u))L2[ri+','+c]=u}for(let k=1;k<cs;k++)row[c+k]='';
+      for(let a=1;a<rs;a++)for(let k=0;k<cs;k++)span[(ri+a)+','+(c+k)]=1;c+=cs});
+    fill();G.push(Array.from(row,x=>x??''))});
+  return G;
+}
 async function grab(id,gid,name){
+  if(gid!=null){try{const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/htmlview/sheet?headers=false&gid=${gid}`);if(r.ok){const g=hgrid(await r.text());if(g.length)return g}}catch(e){}}
   for(const u of [gid!=null?`https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=${gid}`:null,`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(name)}`].filter(Boolean)){
     try{const r=await fetch(u);if(r.ok){const t=await r.text();if(!/^\s*</.test(t))return csv(t)}}catch(e){}
   }
   throw 0;
 }
+let WT=null;
+async function wtabs(){if(WT)return WT;WT={};try{const r=await fetch(`https://docs.google.com/spreadsheets/d/${WS}/htmlview`);if(r.ok){const t=await r.text();for(const m of t.matchAll(/name: "([^"]+)", pageUrl: "[^"]*", gid: "(\d+)"/g))WT[m[1]]=+m[2]}}catch(e){}return WT}
 async function loadWork(y,m){
   const k=y+'-'+(m+1);if(LOADED[k])return;LOADED[k]=1;
   try{
-    const R=await grab(WS,typeof GID!='undefined'?GID[y+'-'+(m+1)]:null,y+'년 '+(m+1)+'월 업무계획');
-    if(!R.some(x=>x[0]=='일'&&x.includes('토')))return;
+    const nm=y+'년 '+(m+1)+'월 업무계획',tabs=await wtabs(),R=await grab(WS,tabs[nm]??(typeof GID!='undefined'?GID[y+'-'+(m+1)]:null),nm);
+    
     const add=[];let cur=null;
     for(const row of R){
       const nums=row.map((v,i)=>/^\d{1,2}$/.test(v.trim())?[i,+v]:null).filter(Boolean);
@@ -251,7 +266,7 @@ async function loadWork(y,m){
 }
 const _cal=cal;cal=function(){_cal();loadWork(cy,cm)};
 const GID={'2026-3':1562926098,'2026-4':217137967,'2026-5':1139252373,'2026-6':1484507540,'2026-7':393562823,'2026-8':1336914859,'2026-9':1986663912,'2026-10':633408646,'2026-11':1843786300,'2026-12':470732032,'2027-1':1658038595,'2027-2':378041419,'2027-3':1906659847};
-const _cal2=cal;cal=function(){_cal2();const g=GID[cy+'-'+(cm+1)],b=document.getElementById('wb');b.href=`https://docs.google.com/spreadsheets/d/${WS}/edit`+(g?`#gid=${g}`:'');b.textContent='✎ '+(cm+1)+'월 업무계획 입력하기'};
+const _cal2=cal;cal=function(){_cal2();const g=(WT&&WT[cy+'년 '+(cm+1)+'월 업무계획'])||GID[cy+'-'+(cm+1)],b=document.getElementById('wb');b.href=`https://docs.google.com/spreadsheets/d/${WS}/edit`+(g?`#gid=${g}`:'');b.textContent='✎ '+(cm+1)+'월 업무계획 입력하기'};
 
 /* 공유 자료 모음 시트(목록·12월 행사·학사일정)도 열 때마다 바로 읽어 옴 */
 const MS='1LUGAbgt1sDHtnXckc9CM-mPg9amiLnFJX7trOESigWE';
@@ -263,7 +278,7 @@ function rebuild(){for(const key in DAY)delete DAY[key];EV.forEach(ev=>{const a=
 const ok=[];const said=()=>{document.getElementById('sync').textContent=ok.join('·')+' 내용은 시트에서 바로 불러왔어요.'};
 (async()=>{try{
   const R=await gv('시트1'),nd=[];
-  for(const r of R){if(!/^\d+$/.test((r[0]||'').trim())||!r[2])continue;const u=(r[3]||'').trim();nd.push([r[1].trim(),r[2].trim(),/^https?:\/\//.test(u)?u:(KN[r[2].trim()]||M),(r[4]||'').trim(),0])}
+  R.forEach((r,ri)=>{if(!/^\d+$/.test((r[0]||'').trim())||!r[2])return;const u=(R.links&&R.links[ri+',3'])||(r[3]||'').trim();nd.push([r[1].trim(),r[2].trim(),/^https?:\/\//.test(u)?u:(KN[r[2].trim()]||M),(r[4]||'').trim(),0])});
   if(nd.length){D=nd;draw();ok.push('자료 목록');said()}
 }catch(e){}})();
 (async()=>{try{
