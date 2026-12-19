@@ -51,6 +51,7 @@ a.ic:focus-visible{outline:3px solid var(--line);outline-offset:2px}
 .ev .k{flex:none;font-size:12px;color:#fff;padding:1px 5px;height:fit-content;margin-top:2px}
 .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:#555;margin:6px 0 0}
 .lg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;background:var(--c)}
+.wbtn{display:block;margin:12px 0 0;padding:14px;text-align:center;background:var(--line);color:#fff;font-weight:800;font-size:18px;text-decoration:none;border:1.5px solid #333}
 .note{margin-top:26px;border:1px solid #bbb;background:#f6f6f1;padding:10px 12px;font-size:14px;color:#444}
 .note b{color:#c0392b}
 .note a{color:inherit}
@@ -59,7 +60,7 @@ a.ic:focus-visible{outline:3px solid var(--line);outline-offset:2px}
 <main>
 <h2>학사일정·주요업무 달력</h2><p style="margin:-4px 0 0;font-size:14px;color:#555">날짜를 누르면 그날 일정이 나와요.</p>
 <div class="cal"><div class="ch"><button type="button" id="pv" aria-label="이전 달">‹</button><b id="mt"></b><button type="button" id="nx" aria-label="다음 달">›</button></div><div class="cg" id="cg"></div><div class="lh"><b id="lt"></b><button type="button" id="al"></button></div><ul class="ev" id="ev"></ul></div>
-<div class="lg" id="lg"></div><p id="sync" style="font-size:13px;color:#777;margin:4px 0 0"></p>
+<div class="lg" id="lg"></div><a id="wb" class="wbtn" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/12MjjKGkFu47zWugMN__SRzeKIENyqOsSSLrW81Y4VRo/edit">✎ 이 달 업무계획 입력하기</a><p id="sync" style="font-size:13px;color:#777;margin:4px 0 0"></p>
 <div style="height:8px"></div>
 <input id="q" type="search" placeholder="자료 이름으로 찾기" aria-label="자료 찾기">
 <div id="list"></div>
@@ -88,7 +89,7 @@ const D=[
 const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const IC=['업무','시간표','버스','조사','분리','연수','PC','명렬','연락','태블릿','계정','행사','방학','학사','방과후'];
 const CO=['#2d5a3d','#1f6fb2','#e08a00','#c46a00','#7a4fa0','#00897b','#455a64','#5d4037','#c0392b','#0277bd','#37474f','#d81b60','#3949ab','#2e7d32','#ef6c00'];
-const GR=[['일정·행사',[1,11,12,13,14]],['업무·연수',[0,5,4]],['학생·통학',[2,3,7,8]],['기기·계정',[6,9,10]]];
+const GR=[['업무·연수',[0,5,4]],['일정·행사',[1,11,12,13,14]],['학생·통학',[2,3,7,8]],['기기·계정',[6,9,10]]];
 const q=document.getElementById('q'),L=document.getElementById('list');
 function draw(){
   const k=q.value.trim();
@@ -241,6 +242,8 @@ async function loadWork(y,m){
   }catch(e){}
 }
 const _cal=cal;cal=function(){_cal();loadWork(cy,cm)};
+const GID={'2026-3':1562926098,'2026-4':217137967,'2026-5':1139252373,'2026-6':1484507540,'2026-7':393562823,'2026-8':1336914859,'2026-9':1986663912,'2026-10':633408646,'2026-11':1843786300,'2026-12':470732032,'2027-1':1658038595,'2027-2':378041419,'2027-3':1906659847};
+const _cal2=cal;cal=function(){_cal2();const g=GID[cy+'-'+(cm+1)],b=document.getElementById('wb');b.href=`https://docs.google.com/spreadsheets/d/${WS}/edit`+(g?`#gid=${g}`:'');b.textContent='✎ '+(cm+1)+'월 업무계획 입력하기'};
 document.getElementById('cg').addEventListener('click',ev=>{const c=ev.target.closest('[data-d]');if(c){sel=+c.dataset.d;all=false;cal()}});
 document.getElementById('al').addEventListener('click',()=>{all=!all;if(!all&&!sel)sel=1;cal()});
 cal();
