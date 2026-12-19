@@ -9,24 +9,25 @@
 :root{color-scheme:light;--ink:#1a1a1a;--line:#1f5fae}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Nanum Gothic","Apple SD Gothic Neo",sans-serif;overflow-x:clip}
-.top{border-bottom:4px double var(--line);padding:18px 14px 12px;text-align:center}
+.top{border-bottom:4px double var(--line);padding:12px 14px;display:flex;align-items:center;justify-content:center;gap:12px}
+.top div{text-align:left}
 .top .sc{display:inline-block;border:2px solid var(--line);color:var(--line);font-weight:800;font-size:14px;padding:2px 10px;letter-spacing:2px}
-.top h1{margin:8px 0 2px;font-size:34px;font-weight:800;letter-spacing:-1px}
+.top h1{margin:4px 0 0;font-size:30px;font-weight:800;letter-spacing:-1px}
 .top p{margin:0;font-size:14px;color:#666}
 main{max-width:640px;margin:0 auto;padding:12px 14px 30px}
 input{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid #999;border-radius:0;background:#fafafa}
 input:focus{outline:2px solid var(--line)}
 h2{font-size:17px;margin:22px 0 10px;padding:0 0 6px;border-bottom:1px solid var(--ink);display:flex;gap:6px;align-items:center}
 h2::before{content:"■";color:var(--line);font-size:13px}
-.g{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-a.ic{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1.5px solid #333;background:#fff;min-height:0}
-.sq{display:flex;align-items:center;justify-content:space-between;color:#fff;font-weight:800;font-size:22px;padding:10px 12px;border-bottom:1.5px solid #333}
+.g{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+a.ic{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto;text-decoration:none;color:var(--ink);border:1.5px solid #333;background:#fff;min-height:0}
+.sq{grid-row:1/3;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:800;font-size:17px;line-height:1.2;padding:6px 4px;border-right:1.5px solid #333;word-break:keep-all}
 .sq i{font-style:normal;background:#fff;color:#c0392b;border:1.5px solid #c0392b;font-size:13px;padding:0 5px}
-a.ic span.l{padding:10px 12px 4px;font-size:19px;font-weight:700;line-height:1.35;word-break:keep-all}
-a.ic small{padding:0 12px 10px;font-size:14px;color:#555;line-height:1.4;word-break:keep-all;border-top:1px dashed #bbb;margin:auto 12px 0;padding:6px 0 10px}
+a.ic span.l{padding:9px 12px 2px;font-size:18px;font-weight:700;line-height:1.35;word-break:keep-all}
+a.ic small{font-size:14px;color:#555;line-height:1.4;word-break:keep-all;margin:0 12px;padding:0 0 9px}
 a.ic:active{background:#f3f3ee}
 a.ic:focus-visible{outline:3px solid var(--line);outline-offset:2px}
-.logo{display:block;margin:0 auto 10px;width:120px;height:auto}
+.logo{display:block;margin:0;width:72px;height:auto;flex:none}
 .cal{border:1.5px solid #333;margin:16px 0 4px}
 .ch{display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #333;background:var(--line);color:#fff}
 .ch b{font-size:21px}
@@ -40,7 +41,7 @@ a.ic:focus-visible{outline:3px solid var(--line);outline-offset:2px}
 .cg .o{background:#fafafa}
 .cg .td{outline:2px solid #111;outline-offset:-2px;font-weight:800}
 .dots{display:flex;justify-content:center;gap:3px;margin-top:3px;flex-wrap:wrap}
-.dots i{width:7px;height:7px;border-radius:50%}
+.dots i{min-width:17px;height:17px;border-radius:9px;font-style:normal;color:#fff;font-size:11px;font-weight:700;line-height:17px;padding:0 3px}
 .cg div[data-d]{cursor:pointer}.cg .sel{background:#e3edf9}
 .lh{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1.5px solid #333;border-top:1.5px solid #333;background:#f2f2ee}
 .lh b{font-size:17px}.lh button{font:inherit;font-size:14px;min-height:36px;padding:0 10px;border:1px solid #333;background:#fff}
@@ -52,18 +53,28 @@ a.ic:focus-visible{outline:3px solid var(--line);outline-offset:2px}
 .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:#555;margin:6px 0 0}
 .lg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;background:var(--c)}
 .wbtn{display:block;margin:12px 0 0;padding:14px;text-align:center;background:var(--line);color:#fff;font-weight:800;font-size:18px;text-decoration:none;border:1.5px solid #333}
+.wk{border:1.5px solid #333;margin:14px 0 4px}
+.wk h3{margin:0;padding:8px 10px;font-size:18px;background:var(--line);color:#fff;border-bottom:1.5px solid #333}
+.wk .dy{padding:6px 10px 2px;font-weight:800;font-size:15px;border-top:1px solid #ccc;background:#f6f6f1}
+.wk .dy:first-of-type{border-top:0}
+.wk .it{display:flex;gap:8px;padding:5px 10px;font-size:15px;line-height:1.4;word-break:keep-all}
+.wk .it .k{flex:none;font-size:11px;color:#fff;padding:1px 5px;height:fit-content;margin-top:2px}
+.wk .none{padding:10px;color:#666;font-size:15px}
+.wk button{display:block;width:100%;font:inherit;font-size:15px;min-height:44px;border:0;border-top:1px solid #ccc;background:#fff;color:var(--line);font-weight:700}
+.sr{margin:4px 0 0}
 .note{margin-top:26px;border:1px solid #bbb;background:#f6f6f1;padding:10px 12px;font-size:14px;color:#444}
 .note b{color:#c0392b}
 .note a{color:inherit}
 </style></head><body>
-<div class="top"><img class="logo" src="logo.png" alt="직산초등학교 교표"><span class="sc">직산초등학교</span><h1>공유 자료 모음</h1><p>2026. 12. 18. 기준</p></div>
+<div class="top"><img class="logo" src="logo.png" alt="직산초등학교 교표"><div><span class="sc">직산초등학교</span><h1>공유 자료 모음</h1></div></div>
 <main>
+<div class="wk" id="wk"></div>
 <h2>학사일정·주요업무 달력</h2><p style="margin:-4px 0 0;font-size:14px;color:#555">날짜를 누르면 그날 일정이 나와요.</p>
 <div class="cal"><div class="ch"><button type="button" id="pv" aria-label="이전 달">‹</button><b id="mt"></b><button type="button" id="nx" aria-label="다음 달">›</button></div><div class="cg" id="cg"></div><div class="lh"><b id="lt"></b><button type="button" id="al"></button></div><ul class="ev" id="ev"></ul></div>
 <div class="lg" id="lg"></div><a id="wb" class="wbtn" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/12MjjKGkFu47zWugMN__SRzeKIENyqOsSSLrW81Y4VRo/edit">✎ 이 달 업무계획 입력하기</a><p id="sync" hidden></p>
 <div style="height:8px"></div>
-<input id="q" type="search" placeholder="자료 이름으로 찾기" aria-label="자료 찾기">
-<div id="list"></div>
+<input id="q" type="search" placeholder="자료·일정 찾기 (예: 영양수업)" aria-label="자료 찾기">
+<div id="sr" class="sr"></div><div id="list"></div>
 <div class="note"><b>교직원끼리만 공유해 주세요.</b> 개인정보가 든 자료가 있으니 각별히 조심해 주세요.<br>만든이 : 교사 김여진<br>원본: <a href="https://docs.google.com/spreadsheets/d/1LUGAbgt1sDHtnXckc9CM-mPg9amiLnFJX7trOESigWE/edit">2026 직산초 공유 자료 모음</a></div>
 </main>
 <script>
@@ -202,7 +213,7 @@ var cal=function(){
   let h='일월화수목금토'.split('').map((w,i)=>`<div class="w ${i==0?'su':i==6?'sa':''}">${w}</div>`).join('');
   for(let i=0;i<f;i++)h+='<div class="o"></div>';
   for(let d=1;d<=n;d++){const dt=new Date(cy,cm,d),es=DAY[K(dt)]||[],w=dt.getDay(),hol=es.some(e=>e[2]=='공휴일');
-    h+=`<div data-d="${d}" class="${w==0||hol?'su':w==6?'sa':''}${K(dt)==K(T)?' td':''}${sel==d?' sel':''}">${d}<span class="dots">${es.map(e=>`<i style="background:${KC[e[2]]}"></i>`).join('')}</span></div>`}
+    h+=`<div data-d="${d}" class="${w==0||hol?'su':w==6?'sa':''}${K(dt)==K(T)?' td':''}${sel==d?' sel':''}">${d}<span class="dots">${Object.entries(es.reduce((o,e)=>(o[e[2]]=(o[e[2]]||0)+1,o),{})).map(([t,n])=>`<i style="background:${KC[t]}">${n}</i>`).join('')}</span></div>`}
   h+='<div class="o"></div>'.repeat((7-(f+n)%7)%7);
   document.getElementById('cg').innerHTML=h;
   const lo=sel&&!all?new Date(cy,cm,sel):new Date(cy,cm,1),hi=sel&&!all?lo:new Date(cy,cm+1,0);
@@ -304,6 +315,27 @@ const ok=[];const said=()=>{document.getElementById('sync').textContent=ok.join(
   }
   if(add.length){for(let i=EV.length-1;i>=0;i--)if(EV[i][2]=='12월 행사')EV.splice(i,1);EV.push(...add);rebuild();ok.push('12월 행사');said()}
 }catch(e){}})();
+
+let wkAll=false;
+function week(){
+  const t0=new Date(T.getFullYear(),T.getMonth(),T.getDate()),days=[];
+  for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const es=DAY[K(d)]||[];if(es.length||i==0)days.push([d,es])}
+  const lab=['일','월','화','수','목','금','토'];let cnt=0,lim=wkAll?999:8;
+  let h='<h3>오늘·이번 주 일정</h3>';
+  for(const [d,es] of days){if(cnt>=lim)break;h+=`<div class="dy">${d-t0==0?'오늘 ':''}${d.getMonth()+1}. ${d.getDate()}.(${lab[d.getDay()]})</div>`;
+    if(!es.length)h+='<div class="none">일정이 없습니다.</div>';
+    for(const e2 of es){if(cnt>=lim)break;cnt++;h+=`<div class="it"><span class="k" style="background:${KC[e2[2]]}">${e(e2[2]=='12월 행사'?'자치회':e2[2])}</span><span>${e(e2[3])}</span></div>`}}
+  const tot=days.reduce((a,[,es])=>a+es.length,0);
+  if(tot>8)h+=`<button type="button" id="wkb">${wkAll?'접기':'이번 주 일정 모두 보기('+tot+'건)'}</button>`;
+  const w=document.getElementById('wk');w.innerHTML=h;const b=document.getElementById('wkb');if(b)b.onclick=()=>{wkAll=!wkAll;week()};
+}
+function srch(){
+  const k=q.value.trim(),o=document.getElementById('sr');if(!k){o.innerHTML='';return}
+  const hit=EV.filter(x=>x[3].includes(k)||x[2].includes(k)).sort((a,b)=>P(a[0])-P(b[0]));
+  o.innerHTML=hit.length?`<h2>일정 검색 결과 ${hit.length}건</h2><ul class="ev" style="border:1.5px solid #333">${hit.slice(0,50).map(x=>{const a=P(x[0]);return `<li><span class="d">${a.getFullYear()%100}. ${a.getMonth()+1}. ${a.getDate()}.</span><span class="k" style="background:${KC[x[2]]}">${e(x[2]=='12월 행사'?'자치회':x[2])}</span><span>${e(x[3])}</span></li>`}).join('')}</ul>`:'';
+}
+q.addEventListener('input',srch);
+const _cal3=cal;cal=function(){_cal3();week();srch()};
 document.getElementById('cg').addEventListener('click',ev=>{const c=ev.target.closest('[data-d]');if(c){sel=+c.dataset.d;all=false;cal()}});
 document.getElementById('al').addEventListener('click',()=>{all=!all;if(!all&&!sel)sel=1;cal()});
 cal();
