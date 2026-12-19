@@ -105,9 +105,11 @@ const GM=[['업무·연수',['학교 업무','연수']],['수업·일정',['시�
 const q=document.getElementById('q'),L=document.getElementById('list');
 const col=c=>CC[c]||XC[[...c].reduce((a,x)=>a+x.charCodeAt(0),0)%XC.length];
 function draw(){
-  const k=q.value.trim(),used=new Set(GM.flatMap(g=>g[1]));
-  const gs=[...GM.map(([t,cs])=>[t,D.filter(d=>cs.includes(d[0]))]),['기타',D.filter(d=>!used.has(d[0]))]];
-  const h=gs.map(([t,ds])=>{const it=ds.filter(d=>!k||d.join(' ').includes(k));return it.length?`<h2>${e(t)}</h2><div class="g">${it.map(d=>`<a class="ic" href="${e(d[2])}" target="_blank" rel="noopener"><span class="sq" style="background:${col(d[0])}">${e(SH[d[0]]||d[0])}</span><span class="l">${e(d[1])}</span>${d[3]?`<small>${e(d[3])}</small>`:''}</a>`).join('')}</div>`:''}).join('');
+  const k=q.value.trim();
+  const OR=['학교 업무','방학 계획','학사일정','방과후','학년말 행사','시간표','분리지도','통학버스','연수','비상연락망','학생 명렬','컴퓨터 업체','태블릿','사이트 계정'];
+  const rk=d=>{const i=OR.indexOf(d[0]);return i<0?OR.length:i};
+  const it=D.map((d,i)=>[d,i]).sort((x,y)=>rk(x[0])-rk(y[0])||x[1]-y[1]).map(x=>x[0]).filter(d=>!k||d.join(' ').includes(k));
+  const h=it.length?`<h2>공유 자료</h2><div class="g">${it.map(d=>`<a class="ic" href="${e(d[2])}" target="_blank" rel="noopener"><span class="sq" style="background:${col(d[0])}">${e(SH[d[0]]||d[0])}</span><span class="l">${e(d[1])}</span>${d[3]?`<small>${e(d[3])}</small>`:''}</a>`).join('')}</div>`:'';
   L.innerHTML=h||'<p>찾는 자료가 없습니다.</p>';
 }
 q.addEventListener('input',draw);
