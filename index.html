@@ -59,7 +59,7 @@ a.ic:focus-visible{outline:3px solid var(--line);outline-offset:2px}
 <main>
 <h2>학사일정·주요업무 달력</h2><p style="margin:-4px 0 0;font-size:14px;color:#555">날짜를 누르면 그날 일정이 나와요.</p>
 <div class="cal"><div class="ch"><button type="button" id="pv" aria-label="이전 달">‹</button><b id="mt"></b><button type="button" id="nx" aria-label="다음 달">›</button></div><div class="cg" id="cg"></div><div class="lh"><b id="lt"></b><button type="button" id="al"></button></div><ul class="ev" id="ev"></ul></div>
-<div class="lg" id="lg"></div>
+<div class="lg" id="lg"></div><p id="sync" style="font-size:13px;color:#777;margin:4px 0 0"></p>
 <div style="height:8px"></div>
 <input id="q" type="search" placeholder="자료 이름으로 찾기" aria-label="자료 찾기">
 <div id="list"></div>
@@ -188,11 +188,11 @@ const P=x=>{const[a,b,c]=x.split('-').map(Number);return new Date(a,b-1,c)};
 const K=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const DAY={};
 EV.forEach(ev=>{const a=P(ev[0]),b=ev[1]?P(ev[1]):a;for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1))(DAY[K(d)]??=[]).push(ev)});
-const MIN=[2026,11],MAX=[2028,1],T=new Date();
+const MIN=[2026,2],MAX=[2028,1],T=new Date();
 let cy=T.getFullYear(),cm=T.getMonth(),sel=0,all=false;
 if(cy*12+cm<MIN[0]*12+MIN[1])[cy,cm]=MIN;if(cy*12+cm>MAX[0]*12+MAX[1])[cy,cm]=MAX;
 if(cy==T.getFullYear()&&cm==T.getMonth())sel=T.getDate();
-function cal(){
+var cal=function(){
   document.getElementById('mt').textContent=cy+'. '+(cm+1)+'.'+(SD[cy+'-'+(cm+1)]!=null?'  수업 '+SD[cy+'-'+(cm+1)]+'일':'');
   const f=new Date(cy,cm,1).getDay(),n=new Date(cy,cm+1,0).getDate();
   let h='일월화수목금토'.split('').map((w,i)=>`<div class="w ${i==0?'su':i==6?'sa':''}">${w}</div>`).join('');
@@ -213,6 +213,34 @@ function cal(){
 document.getElementById('pv').addEventListener('click',()=>{cm--;if(cm<0){cm=11;cy--}sel=0;all=true;cal()});
 document.getElementById('nx').addEventListener('click',()=>{cm++;if(cm>11){cm=0;cy++}sel=0;all=true;cal()});
 document.getElementById('lg').innerHTML=Object.entries(KC).map(([k,c])=>`<span style="--c:${c}">${k=='12월 행사'?'학생자치회 행사':k=='업무'?'주요업무':k}</span>`).join('');
+
+/* 주간 주요업무 추진 계획 시트에서 업무 일정을 바로 읽어 옴(실패하면 위에 적어 둔 내용 사용) */
+const WS='12MjjKGkFu47zWugMN__SRzeKIENyqOsSSLrW81Y4VRo',LOADED={};
+function csv(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!='\r')f+=c}r.push(f);R.push(r);return R}
+function items(t){const o=[];t.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{if(/^[-·]/.test(x)||!o.length)o.push(x.replace(/^[-·\s]+/,''));else if(/^[(（]/.test(x))o[o.length-1]+=' '+x;else o.push(x)});return o.filter(x=>x&&!/장기자랑|합동소견|인생네컷|^성탄절$|^신정$|^설날$/.test(x))}
+async function loadWork(y,m){
+  const k=y+'-'+(m+1);if(LOADED[k])return;LOADED[k]=1;
+  try{
+    const r=await fetch(`https://docs.google.com/spreadsheets/d/${WS}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(y+'년 '+(m+1)+'월 업무계획')}`);
+    if(!r.ok)return;const R=csv(await r.text());
+    if(!R.some(x=>x[0]=='일'&&x.includes('토')))return;
+    const add=[];let cur=null;
+    for(const row of R){
+      const nums=row.map((v,i)=>/^\d{1,2}$/.test(v.trim())?[i,+v]:null).filter(Boolean);
+      if(nums.length&&nums.every(([,d])=>d>=1&&d<=31)&&nums.length>=1&&row.filter(v=>v.trim()).length==nums.length){cur=nums;continue}
+      if(/주요/.test(row[0]||''))break;
+      if(cur)cur.forEach(([i,d])=>{if(row[i]&&row[i].trim())items(row[i]).forEach(x=>add.push([y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),0,'업무',x]))});
+    }
+    if(!add.length)return;
+    for(let i=EV.length-1;i>=0;i--){const d=P(EV[i][0]);if(EV[i][2]=='업무'&&d.getFullYear()==y&&d.getMonth()==m)EV.splice(i,1)}
+    EV.push(...add);
+    for(const key in DAY)delete DAY[key];
+    EV.forEach(ev=>{const a=P(ev[0]),b=ev[1]?P(ev[1]):a;for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1))(DAY[K(d)]??=[]).push(ev)});
+    if(cy==y&&cm==m)cal();
+    document.getElementById('sync').textContent='업무 일정은 시트에서 바로 불러왔어요.';
+  }catch(e){}
+}
+const _cal=cal;cal=function(){_cal();loadWork(cy,cm)};
 document.getElementById('cg').addEventListener('click',ev=>{const c=ev.target.closest('[data-d]');if(c){sel=+c.dataset.d;all=false;cal()}});
 document.getElementById('al').addEventListener('click',()=>{all=!all;if(!all&&!sel)sel=1;cal()});
 cal();
