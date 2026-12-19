@@ -113,7 +113,7 @@ function draw(){
   L.innerHTML=h||'<p>찾는 자료가 없습니다.</p>';
 }
 q.addEventListener('input',draw);
-const KC={'공휴일':'#c0392b','학교행사':'#1f5fae','방학':'#2e7d32','재량휴업일':'#e08a00','12월 행사':'#7a4fa0','업무':'#455a64'};
+const KC={'공휴일':'#c0392b','학교행사':'#1f5fae','방학':'#2e7d32','재량휴업일':'#e08a00','12월 행사':'#7a4fa0','업무':'#455a64','방학계획':'#00838f','근무':'#8d6e63'};
 const EV=[
 ['2026-12-01',0,'업무','과학교육원 초청 특강 참석(교장, 14:30~)'],
 ['2026-12-01',0,'업무','영양수업(3학년, 5교시)'],
@@ -215,7 +215,7 @@ var cal=function(){
   let h='일월화수목금토'.split('').map((w,i)=>`<div class="w ${i==0?'su':i==6?'sa':''}">${w}</div>`).join('');
   for(let i=0;i<f;i++)h+='<div class="o"></div>';
   for(let d=1;d<=n;d++){const dt=new Date(cy,cm,d),es=DAY[K(dt)]||[],w=dt.getDay(),hol=es.some(e=>e[2]=='공휴일');
-    h+=`<div data-d="${d}" class="${w==0||hol?'su':w==6?'sa':''}${K(dt)==K(T)?' td':''}${sel==d?' sel':''}">${d}<span class="dots">${Object.entries(es.reduce((o,e)=>(o[e[2]]=(o[e[2]]||0)+1,o),{})).map(([t,n])=>`<i style="background:${KC[t]}">${n}</i>`).join('')}</span></div>`}
+    h+=`<div data-d="${d}" class="${w==0||hol?'su':w==6?'sa':''}${K(dt)==K(T)?' td':''}${sel==d?' sel':''}">${d}<span class="dots">${Object.entries(es.filter(x=>x[2]!='근무').reduce((o,e)=>(o[e[2]]=(o[e[2]]||0)+1,o),{})).map(([t,n])=>`<i style="background:${KC[t]}">${n}</i>`).join('')}</span></div>`}
   h+='<div class="o"></div>'.repeat((7-(f+n)%7)%7);
   document.getElementById('cg').innerHTML=h;
   const lo=sel&&!all?new Date(cy,cm,sel):new Date(cy,cm,1),hi=sel&&!all?lo:new Date(cy,cm+1,0);
@@ -229,7 +229,7 @@ var cal=function(){
 }
 document.getElementById('pv').addEventListener('click',()=>{cm--;if(cm<0){cm=11;cy--}sel=0;all=true;cal()});
 document.getElementById('nx').addEventListener('click',()=>{cm++;if(cm>11){cm=0;cy++}sel=0;all=true;cal()});
-document.getElementById('lg').innerHTML=Object.entries(KC).map(([k,c])=>`<span style="--c:${c}">${k=='12월 행사'?'학생자치회 행사':k=='업무'?'주요업무':k}</span>`).join('');
+document.getElementById('lg').innerHTML=Object.entries(KC).map(([k,c])=>`<span style="--c:${c}">${k=='12월 행사'?'학생자치회 행사':k=='업무'?'주요업무':k=='근무'?'근무 상황(날짜 누르면)':k}</span>`).join('');
 
 /* 주간 주요업무 추진 계획 시트에서 업무 일정을 바로 읽어 옴(실패하면 위에 적어 둔 내용 사용) */
 const WS='12MjjKGkFu47zWugMN__SRzeKIENyqOsSSLrW81Y4VRo',LOADED={};
@@ -346,9 +346,15 @@ const _cal3=cal;cal=function(){_cal3();week();srch()};
   for(const r of R){const m=(r[1]||'').trim().match(/^(\d{1,2})\.\s*(\d{1,2})\.?$/);if(!m)continue;const mo=+m[1],y=mo<=2?Y+1:Y;
     const k=y+'-'+String(mo).padStart(2,'0')+'-'+String(+m[2]).padStart(2,'0');
     (r[3]||'').split(/\s*\/\s+|\n/).map(x=>x.trim()).filter(Boolean).forEach(x=>raw.push([k,x]))}
-  if(!raw.length)return;
-  const add=[];
-  for(const [k,x] of raw){const last=add.findLast(a=>a[3]==x);const ty=/새해|설날|대체공휴일|신정|삼일절|공휴일/.test(x)?'공휴일':'방학';
+  const hr=R.find(r=>r.some(c=>/교\s*장/.test(c))),NM=hr?hr.map(c=>(c||'').replace(/\s+/g,'')):[];
+  const SY=[['●','근무'],['◎','출장'],['-','근무지외 연수'],['★','국외 연수'],['♣','연가']],st=[];
+  for(const r of R){const m=(r[1]||'').trim().match(/^(\d{1,2})\.\s*(\d{1,2})\.?$/);if(!m||!hr)continue;const mo=+m[1],y=mo<=2?Y+1:Y;
+    const k=y+'-'+String(mo).padStart(2,'0')+'-'+String(+m[2]).padStart(2,'0'),g={};
+    for(let c=4;c<r.length;c++){const v=(r[c]||'').trim();if(!v||!NM[c])continue;const sy=SY.find(([a])=>v.startsWith(a));const lab=sy?sy[1]:v;const det=sy&&sy[0]=='●'?v.slice(1).trim():'';(g[lab]??=[]).push(NM[c]+(det?'('+det+')':''))}
+    const t=SY.map(([,l])=>l).filter(l=>g[l]).map(l=>l+': '+g[l].join(', ')).join(' / ');if(t)st.push([k,0,'근무',t]);}
+  if(!raw.length&&!st.length)return;
+  const add=[...st];
+  for(const [k,x] of raw){const last=add.findLast(a=>a[3]==x);const ty=/새해|설날|대체공휴일|신정|삼일절|공휴일/.test(x)?'공휴일':'방학계획';
     if(last&&(P(k)-P(last[1]||last[0]))/864e5<=3){last[1]=k;continue}
     let end=0;const em=x.match(/~\s*(?:(\d{1,2})[./]\s*)?(\d{1,2})\.?\s*\)/);if(em){const sd=P(k),mo=em[1]?+em[1]:sd.getMonth()+1,ed=new Date(mo<sd.getMonth()+1?sd.getFullYear()+1:sd.getFullYear(),mo-1,+em[2]);if(ed>sd&&(ed-sd)/864e5<=14)end=K(ed).split('-').map((v,i)=>i?v.padStart(2,'0'):v).join('-')}
     add.push([k,end,ty,x])}
