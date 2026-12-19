@@ -338,6 +338,23 @@ function srch(){
 }
 q.addEventListener('input',srch);
 const _cal3=cal;cal=function(){_cal3();week();srch()};
+
+/* 겨울방학 운영 계획 시트의 '행사 및 학생 활동' 칸(교직원 동정은 개인정보라 읽지 않음) */
+(async()=>{try{
+  const R=await grab('1A1VutKPMI6yqNMx6mzQxsuSyusOkeRgbhZPRMNQT9Zo',0,'시트1'),raw=[];
+  const yr=(R.find(r=>r.some(c=>/\d{4}학년도/.test(c)))||[]).join(' ').match(/(\d{4})학년도/);const Y=yr?+yr[1]:2026;
+  for(const r of R){const m=(r[1]||'').trim().match(/^(\d{1,2})\.\s*(\d{1,2})\.?$/);if(!m)continue;const mo=+m[1],y=mo<=2?Y+1:Y;
+    const k=y+'-'+String(mo).padStart(2,'0')+'-'+String(+m[2]).padStart(2,'0');
+    (r[3]||'').split(/\s*\/\s+|\n/).map(x=>x.trim()).filter(Boolean).forEach(x=>raw.push([k,x]))}
+  if(!raw.length)return;
+  const add=[];
+  for(const [k,x] of raw){const last=add.findLast(a=>a[3]==x);const ty=/새해|설날|대체공휴일|신정|삼일절|공휴일/.test(x)?'공휴일':'방학';
+    if(last&&(P(k)-P(last[1]||last[0]))/864e5<=3){last[1]=k;continue}
+    let end=0;const em=x.match(/~\s*(?:(\d{1,2})[./]\s*)?(\d{1,2})\.?\s*\)/);if(em){const sd=P(k),mo=em[1]?+em[1]:sd.getMonth()+1,ed=new Date(mo<sd.getMonth()+1?sd.getFullYear()+1:sd.getFullYear(),mo-1,+em[2]);if(ed>sd&&(ed-sd)/864e5<=14)end=K(ed).split('-').map((v,i)=>i?v.padStart(2,'0'):v).join('-')}
+    add.push([k,end,ty,x])}
+  for(let i=EV.length-1;i>=0;i--)if(/^(2027-01-01|2027-02-07)$/.test(EV[i][0])&&EV[i][2]=='공휴일')EV.splice(i,1);
+  EV.push(...add);rebuild();ok.push('겨울방학 계획');said();
+}catch(e){}})();
 document.getElementById('cg').addEventListener('click',ev=>{const c=ev.target.closest('[data-d]');if(c){sel=+c.dataset.d;all=false;cal()}});
 document.getElementById('al').addEventListener('click',()=>{all=!all;if(!all&&!sel)sel=1;cal()});
 cal();
