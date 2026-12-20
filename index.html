@@ -59,6 +59,7 @@ h3.gh::before{content:"";width:10px;height:10px;background:var(--c)}
 .lg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;background:var(--c)}
 .wbtn{display:block;margin:16px 0 0;padding:14px;text-align:center;background:var(--line);color:#fff;font-weight:800;font-size:18px;text-decoration:none;border-radius:6px}
 .sr{margin:4px 0 0}
+.warn{margin:10px 0 0;padding:2px 0 2px 10px;border-left:4px solid #c0392b;font-size:15px;color:#9b2c20}
 .g{display:grid;grid-template-columns:minmax(0,1fr)}
 a.ic{display:grid;grid-template-columns:3.6em minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;text-decoration:none;color:var(--ink);padding:12px 0;border-bottom:1px solid var(--rule)}
 .sq{grid-row:1/3;align-self:start;justify-self:start;margin-top:3px;color:#fff;font-weight:800;font-size:14px;line-height:1.4;padding:2px 6px;border-radius:2px;white-space:nowrap}
@@ -74,6 +75,7 @@ a.ic:active{background:var(--tint)}
 <nav class="nav"><a href="#wk">이번 주</a><a href="#calh">달력</a><a href="#list">공유 자료</a></nav>
 <main>
 <input id="q" type="search" placeholder="자료·일정 찾기 (예: 영양수업)" aria-label="자료·일정 찾기">
+<p id="warn" class="warn" hidden></p>
 <div id="sr" class="sr"></div>
 <div id="ca">
 <div class="wk" id="wk"></div>
@@ -246,6 +248,9 @@ document.getElementById('lg').innerHTML=Object.entries(KC).map(([k,c])=>`<span s
 
 /* 주간 주요업무 추진 계획 시트에서 업무 일정을 바로 읽어 옴(실패하면 위에 적어 둔 내용 사용) */
 const WS='12MjjKGkFu47zWugMN__SRzeKIENyqOsSSLrW81Y4VRo',LOADED={};
+/* 학년도별 업무추진계획 시트: 공유 자료 목록에 'OOOO ... 주요업무 추진 계획' 줄이 생기면 그 시트를 자동으로 읽음 */
+const PLAN={2026:WS},planId=(y,m)=>PLAN[m>=2?y:y-1]||WS;
+const bad=[];function fail(n){if(!bad.includes(n))bad.push(n);const w=document.getElementById('warn');w.hidden=false;w.textContent=bad.join('·')+' 시트를 불러오지 못해 저장해 둔 예전 내용을 보여 주고 있어요.'}
 function csv(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!='\r')f+=c}r.push(f);R.push(r);return R}
 function items(t){const o=[];t.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{if(/^[-·]/.test(x)||!o.length)o.push(x.replace(/^[-·\s]+/,''));else if(/^[(（]/.test(x))o[o.length-1]+=' '+x;else o.push(x)});return o.filter(x=>x&&!/장기자랑|합동소견|인생네컷|^성탄절$|^신정$|^설날$/.test(x))}
 function hgrid(t){
@@ -267,12 +272,14 @@ async function grab(id,gid,name){
   }
   throw 0;
 }
-let WT=null;
-async function wtabs(){if(WT)return WT;WT={};try{const r=await fetch(`https://docs.google.com/spreadsheets/d/${WS}/htmlview`);if(r.ok){const t=await r.text();for(const m of t.matchAll(/name: "([^"]+)", pageUrl: "[^"]*", gid: "(\d+)"/g))WT[m[1]]=+m[2]}}catch(e){}return WT}
+const WT={};
+async function wtabs(id){if(WT[id])return WT[id];const o=WT[id]={};try{const r=await fetch(`https://docs.google.com/spreadsheets/d/${id}/htmlview`);if(r.ok){const t=await r.text();for(const m of t.matchAll(/name: "([^"]+)", pageUrl: "[^"]*", gid: "(\d+)"/g))o[m[1]]=+m[2]}}catch(e){}return o}
 async function loadWork(y,m){
-  const k=y+'-'+(m+1);if(LOADED[k])return;LOADED[k]=1;
+  const id=planId(y,m),k=id+':'+y+'-'+(m+1);if(LOADED[k])return;LOADED[k]=1;let gid=null;
   try{
-    const nm=y+'년 '+(m+1)+'월 업무계획',tabs=await wtabs(),R=await grab(WS,tabs[nm]??(typeof GID!='undefined'?GID[y+'-'+(m+1)]:null),nm);
+    const nm=y+'년 '+(m+1)+'월 업무계획',tabs=await wtabs(id);gid=tabs[nm]??(id==WS&&typeof GID!='undefined'?GID[y+'-'+(m+1)]:null);let src=id;
+    if(gid==null&&id!=WS){const g2=(await wtabs(WS))[nm]??GID[y+'-'+(m+1)];if(g2!=null){src=WS;gid=g2}}
+    const R=await grab(src,gid,nm);
     
     const add=[];let cur=null;
     for(const row of R){
@@ -288,11 +295,11 @@ async function loadWork(y,m){
     EV.forEach(ev=>{const a=P(ev[0]),b=ev[1]?P(ev[1]):a;for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1))(DAY[K(d)]??=[]).push(ev)});
     if(cy==y&&cm==m)cal();
     ok.push('업무 일정');said();
-  }catch(e){}
+  }catch(e){if(gid!=null)fail('업무계획')}
 }
 const _cal=cal;cal=function(){_cal();loadWork(cy,cm)};
 const GID={'2026-3':1562926098,'2026-4':217137967,'2026-5':1139252373,'2026-6':1484507540,'2026-7':393562823,'2026-8':1336914859,'2026-9':1986663912,'2026-10':633408646,'2026-11':1843786300,'2026-12':470732032,'2027-1':1658038595,'2027-2':378041419,'2027-3':1906659847};
-const _cal2=cal;cal=function(){_cal2();const g=(WT&&WT[cy+'년 '+(cm+1)+'월 업무계획'])||GID[cy+'-'+(cm+1)],b=document.getElementById('wb');b.href=`https://docs.google.com/spreadsheets/d/${WS}/edit`+(g?`#gid=${g}`:'');b.textContent='✎ '+(cm+1)+'월 업무계획 입력하기'};
+const _cal2=cal;cal=function(){_cal2();const id=planId(cy,cm),g=(WT[id]&&WT[id][cy+'년 '+(cm+1)+'월 업무계획'])||(id==WS?GID[cy+'-'+(cm+1)]:0),b=document.getElementById('wb');b.href=`https://docs.google.com/spreadsheets/d/${id}/edit`+(g?`#gid=${g}`:'');b.textContent='✎ '+(cm+1)+'월 업무계획 입력하기'};
 
 /* 공유 자료 모음 시트(목록·12월 행사·학사일정)도 열 때마다 바로 읽어 옴 */
 const MS='1LUGAbgt1sDHtnXckc9CM-mPg9amiLnFJX7trOESigWE';
@@ -305,8 +312,9 @@ const ok=[];const said=()=>{document.getElementById('sync').textContent=ok.join(
 (async()=>{try{
   const R=await gv('시트1'),nd=[];
   R.forEach((r,ri)=>{if(!/^\d+$/.test((r[0]||'').trim())||!r[2])return;const u=(R.links&&R.links[ri+',3'])||(r[3]||'').trim();nd.push([r[1].trim(),r[2].trim(),/^https?:\/\//.test(u)?u:(KN[r[2].trim()]||M),(r[4]||'').trim(),0])});
-  if(nd.length){D=nd;draw();ok.push('자료 목록');said()}
-}catch(e){}})();
+  if(nd.length){D=nd;draw();ok.push('자료 목록');said();
+    let ch=0;nd.forEach(d=>{if(!/주요\s*업무\s*추진\s*계획/.test(d[1]))return;const y=d[1].match(/20\d\d/),id=(d[2].match(/spreadsheets\/d\/([\w-]+)/)||[])[1];if(y&&id&&PLAN[+y[0]]!=id){PLAN[+y[0]]=id;ch=1}});if(ch)cal()}
+}catch(e){fail('자료 목록')}})();
 (async()=>{try{
   const R=await gv('2027 학사일정(가안)'),add=[],sd={};
   const dt=(t,yd)=>{const m=t.match(/(?:(\d{4})\.\s*)?(\d{1,2})\.\s*(\d{1,2})\./);if(!m)return null;const mo=+m[2],y=m[1]?+m[1]:(mo>=3?yd:yd+1);return y+'-'+String(mo).padStart(2,'0')+'-'+String(+m[3]).padStart(2,'0')};
@@ -320,7 +328,7 @@ const ok=[];const said=()=>{document.getElementById('sync').textContent=ok.join(
     add.push([s1,s2||0,r[1].trim(),t]);
   }
   if(add.length){for(let i=EV.length-1;i>=0;i--)if(TY.includes(EV[i][2])&&EV[i][0]>='2027-03-01')EV.splice(i,1);EV.push(...add);if(Object.keys(sd).length)Object.assign(SD,sd);rebuild();ok.push('학사일정');said()}
-}catch(e){}})();
+}catch(e){fail('학사일정')}})();
 (async()=>{try{
   const R=await gv('12월 행사'),add=[];let cur=null,on=false;
   for(const r of R){const a=(r[0]||'').trim();
