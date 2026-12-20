@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>직산초 공유 자료</title>
 <link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="직산초 공유자료"><meta name="theme-color" content="#1f5fae">
-<meta name="claude:search" content="학교 교직원용 공유 자료 바로가기 앱. 큰 글씨 버튼을 누르면 구글 시트와 드라이브 자료가 바로 열린다. 검색창으로 자료를 찾을 수 있는 모바일 링크 모음.">
+<meta name="claude:search" content="학교 교직원용 공유 자료 바로가기 앱. 큰 글씨 버튼을 누르면 구글 시트와 드라이브 자료가 바로 열린다. 맨 위 검색창으로 자료와 일정을 찾고, 자료는 업무·수업·학생·기기 분류로 묶여 있다. 이번 주 일정과 학사 달력이 함께 있는 모바일 링크 모음.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap">
 <style>
 :root{color-scheme:light;--ink:#1a1a1a;--line:#1f5fae}
@@ -15,6 +15,13 @@ body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Nanum Gothic","App
 .top h1{margin:4px 0 0;font-size:30px;font-weight:800;letter-spacing:-1px}
 .top p{margin:0;font-size:14px;color:#666}
 main{max-width:640px;margin:0 auto;padding:12px 14px 30px}
+@media(min-width:900px){main{max-width:880px}.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nav{display:flex;border-bottom:1px solid #ccc;background:#fff;position:sticky;top:0;z-index:5}
+.nav a{flex:1;text-align:center;padding:11px 4px;font-weight:700;font-size:15px;color:var(--line);text-decoration:none;min-height:44px}
+.nav a:focus-visible,.cg div[data-d]:focus-visible{outline:3px solid var(--line);outline-offset:-3px}
+h3.gh{font-size:15px;color:#555;margin:16px 0 6px}
+h3.gh:first-of-type{margin-top:4px}
+html{scroll-padding-top:56px}
 input{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid #999;border-radius:0;background:#fafafa}
 input:focus{outline:2px solid var(--line)}
 h2{font-size:17px;margin:22px 0 10px;padding:0 0 6px;border-bottom:1px solid var(--ink);display:flex;gap:6px;align-items:center}
@@ -44,7 +51,7 @@ a.ic:focus-visible{outline:3px solid var(--line);outline-offset:2px}
 .dots i{min-width:17px;height:17px;border-radius:9px;font-style:normal;color:#fff;font-size:11px;font-weight:700;line-height:17px;padding:0 3px}
 .cg div[data-d]{cursor:pointer}.cg .sel{background:#e3edf9}
 .lh{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1.5px solid #333;border-top:1.5px solid #333;background:#f2f2ee}
-.lh b{font-size:17px}.lh button{font:inherit;font-size:14px;min-height:36px;padding:0 10px;border:1px solid #333;background:#fff}
+.lh b{font-size:17px}.lh button{font:inherit;font-size:14px;min-height:44px;padding:0 10px;border:1px solid #333;background:#fff}
 .ev{list-style:none;margin:0;padding:0}
 .ev li{display:flex;gap:10px;padding:9px 10px;border-bottom:1px dashed #bbb;font-size:16px;line-height:1.4;word-break:keep-all}
 .ev li:last-child{border-bottom:0}
@@ -67,14 +74,17 @@ a.ic:focus-visible{outline:3px solid var(--line);outline-offset:2px}
 .note a{color:inherit}
 </style></head><body>
 <div class="top"><img class="logo" src="logo.png" alt="직산초등학교 교표"><div><span class="sc">직산초등학교</span><h1>공유 자료 모음</h1></div></div>
+<nav class="nav"><a href="#wk">이번 주</a><a href="#calh">달력</a><a href="#list">공유 자료</a></nav>
 <main>
+<input id="q" type="search" placeholder="자료·일정 찾기 (예: 영양수업)" aria-label="자료·일정 찾기">
+<div id="sr" class="sr"></div>
+<div id="ca">
 <div class="wk" id="wk"></div>
-<h2>학사일정·주요업무 달력</h2><p style="margin:-4px 0 0;font-size:14px;color:#555">날짜를 누르면 그날 일정이 나와요.</p>
+<h2 id="calh">학사일정·주요업무 달력</h2><p style="margin:-4px 0 0;font-size:14px;color:#555">날짜를 누르면 그날 일정이 나와요.</p>
 <div class="cal"><div class="ch"><button type="button" id="pv" aria-label="이전 달">‹</button><b id="mt"></b><button type="button" id="nx" aria-label="다음 달">›</button></div><div class="cg" id="cg"></div><div class="lh"><b id="lt"></b><button type="button" id="al"></button></div><ul class="ev" id="ev"></ul></div>
 <div class="lg" id="lg"></div><a id="wb" class="wbtn" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/12MjjKGkFu47zWugMN__SRzeKIENyqOsSSLrW81Y4VRo/edit">✎ 이 달 업무계획 입력하기</a><p id="sync" hidden></p>
-<div style="height:8px"></div>
-<input id="q" type="search" placeholder="자료·일정 찾기 (예: 영양수업)" aria-label="자료 찾기">
-<div id="sr" class="sr"></div><div id="list"></div>
+</div>
+<div id="list"></div>
 <div class="note"><b>교직원끼리만 공유해 주세요.</b> 개인정보가 든 자료가 있으니 각별히 조심해 주세요.<br>만든이 : 교사 김여진<br>원본: <a href="https://docs.google.com/spreadsheets/d/1LUGAbgt1sDHtnXckc9CM-mPg9amiLnFJX7trOESigWE/edit">2026 직산초 공유 자료 모음</a></div>
 </main>
 <script>
@@ -103,14 +113,19 @@ const CC={'학교 업무':'#2d5a3d','시간표':'#1f6fb2','통학버스':'#e08a0
 const XC=['#6d4c41','#00838f','#8e24aa','#558b2f','#f4511e','#546e7a'];
 const GM=[['업무·연수',['학교 업무','연수']],['수업·일정',['시간표','분리지도','학년말 행사','방학 계획','학사일정','방과후']],['학생·통학',['통학버스','학생 명렬','비상연락망']],['기기·계정',['컴퓨터 업체','태블릿','사이트 계정']]];
 const q=document.getElementById('q'),L=document.getElementById('list');
-const col=c=>CC[c]||XC[[...c].reduce((a,x)=>a+x.charCodeAt(0),0)%XC.length];
+const GC=['#1f5fae','#2e7d32','#a85d00','#455a64'];
+const gi=c=>GM.findIndex(([,a])=>a.includes(c));
+const col=c=>{const i=gi(c);return i<0?'#6d4c41':GC[i]};
 function draw(){
   const k=q.value.trim();
   const OR=['학교 업무','방학 계획','학사일정','방과후','통학버스','학년말 행사','시간표','분리지도','연수','비상연락망','학생 명렬','컴퓨터 업체','태블릿','사이트 계정'];
   const rk=d=>{const i=OR.indexOf(d[0]);return i<0?OR.length:i};
   const it=D.map((d,i)=>[d,i]).sort((x,y)=>rk(x[0])-rk(y[0])||x[1]-y[1]).map(x=>x[0]).filter(d=>!k||d.join(' ').includes(k));
-  const h=it.length?`<h2>공유 자료</h2><div class="g">${it.map(d=>`<a class="ic" href="${e(d[2])}" target="_blank" rel="noopener"><span class="sq" style="background:${col(d[0])}">${e(SH[d[0]]||d[0])}</span><span class="l">${e(d[1])}</span>${d[3]?`<small>${e(d[3])}</small>`:''}</a>`).join('')}</div>`:'';
+  const card=d=>`<a class="ic" href="${e(d[2])}" target="_blank" rel="noopener"><span class="sq" style="background:${col(d[0])}">${e(SH[d[0]]||d[0])}</span><span class="l">${e(d[1])}</span>${d[3]?`<small>${e(d[3])}</small>`:''}</a>`;
+  const gs=[...GM.map(([n],i)=>[n,it.filter(d=>gi(d[0])==i)]),['기타',it.filter(d=>gi(d[0])<0)]].filter(([,a])=>a.length);
+  const h=it.length?`<h2>${k?'자료 검색 결과 '+it.length+'건':'공유 자료'}</h2>`+(k?`<div class="g">${it.map(card).join('')}</div>`:gs.map(([n,a])=>`<h3 class="gh">${e(n)}</h3><div class="g">${a.map(card).join('')}</div>`).join('')):'';
   L.innerHTML=h||'<p>찾는 자료가 없습니다.</p>';
+  document.getElementById('ca').hidden=!!k;
 }
 q.addEventListener('input',draw);
 const KC={'공휴일':'#c0392b','학교행사':'#1f5fae','방학':'#2e7d32','재량휴업일':'#e08a00','12월 행사':'#7a4fa0','업무':'#455a64','방학계획':'#00838f','근무':'#8d6e63'};
@@ -215,7 +230,7 @@ var cal=function(){
   let h='일월화수목금토'.split('').map((w,i)=>`<div class="w ${i==0?'su':i==6?'sa':''}">${w}</div>`).join('');
   for(let i=0;i<f;i++)h+='<div class="o"></div>';
   for(let d=1;d<=n;d++){const dt=new Date(cy,cm,d),es=DAY[K(dt)]||[],w=dt.getDay(),hol=es.some(e=>e[2]=='공휴일');
-    h+=`<div data-d="${d}" class="${w==0||hol?'su':w==6?'sa':''}${K(dt)==K(T)?' td':''}${sel==d?' sel':''}">${d}<span class="dots">${Object.entries(es.filter(x=>x[2]!='근무').reduce((o,e)=>(o[e[2]]=(o[e[2]]||0)+1,o),{})).map(([t,n])=>`<i style="background:${KC[t]}">${n}</i>`).join('')}</span></div>`}
+    h+=`<div data-d="${d}" tabindex="0" role="button" class="${w==0||hol?'su':w==6?'sa':''}${K(dt)==K(T)?' td':''}${sel==d?' sel':''}">${d}<span class="dots">${Object.entries(es.filter(x=>x[2]!='근무').reduce((o,e)=>(o[e[2]]=(o[e[2]]||0)+1,o),{})).map(([t,n])=>`<i style="background:${KC[t]}">${n}</i>`).join('')}</span></div>`}
   h+='<div class="o"></div>'.repeat((7-(f+n)%7)%7);
   document.getElementById('cg').innerHTML=h;
   const lo=sel&&!all?new Date(cy,cm,sel):new Date(cy,cm,1),hi=sel&&!all?lo:new Date(cy,cm+1,0);
@@ -361,6 +376,7 @@ const _cal3=cal;cal=function(){_cal3();week();srch()};
   for(let i=EV.length-1;i>=0;i--)if(/^(2027-01-01|2027-02-07)$/.test(EV[i][0])&&EV[i][2]=='공휴일')EV.splice(i,1);
   EV.push(...add);rebuild();ok.push('겨울방학 계획');said();
 }catch(e){}})();
+document.getElementById('cg').addEventListener('keydown',ev=>{if((ev.key=='Enter'||ev.key==' ')&&ev.target.dataset.d){ev.preventDefault();const d=ev.target.dataset.d;ev.target.click();document.querySelector(`#cg [data-d="${d}"]`)?.focus()}});
 document.getElementById('cg').addEventListener('click',ev=>{const c=ev.target.closest('[data-d]');if(c){sel=+c.dataset.d;all=false;cal()}});
 document.getElementById('al').addEventListener('click',()=>{all=!all;if(!all&&!sel)sel=1;cal()});
 cal();
