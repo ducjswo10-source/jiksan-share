@@ -19,7 +19,8 @@ main{max-width:640px;margin:0 auto;padding:12px 14px 30px}
 .nav{display:flex;border-bottom:1px solid #ccc;background:#fff;position:sticky;top:0;z-index:5}
 .nav a{flex:1;text-align:center;padding:11px 4px;font-weight:700;font-size:15px;color:var(--line);text-decoration:none;min-height:44px}
 .nav a:focus-visible,.cg div[data-d]:focus-visible{outline:3px solid var(--line);outline-offset:-3px}
-h3.gh{font-size:15px;color:#555;margin:16px 0 6px}
+h3.gh{font-size:16px;font-weight:800;color:var(--ink);margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+h3.gh::before{content:"";width:5px;height:18px;background:var(--c)}
 h3.gh:first-of-type{margin-top:4px}
 html{scroll-padding-top:56px}
 input{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid #999;border-radius:0;background:#fafafa}
@@ -48,7 +49,7 @@ a.ic:focus-visible{outline:3px solid var(--line);outline-offset:2px}
 .cg .o{background:#fafafa}
 .cg .td{outline:2px solid #111;outline-offset:-2px;font-weight:800}
 .dots{display:flex;justify-content:center;gap:3px;margin-top:3px;flex-wrap:wrap}
-.dots i{min-width:17px;height:17px;border-radius:9px;font-style:normal;color:#fff;font-size:11px;font-weight:700;line-height:17px;padding:0 3px}
+.dots i{min-width:20px;height:20px;border-radius:10px;font-style:normal;color:#fff;font-size:13px;font-weight:700;line-height:20px;padding:0 4px}
 .cg div[data-d]{cursor:pointer}.cg .sel{background:#e3edf9}
 .lh{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1.5px solid #333;border-top:1.5px solid #333;background:#f2f2ee}
 .lh b{font-size:17px}.lh button{font:inherit;font-size:14px;min-height:44px;padding:0 10px;border:1px solid #333;background:#fff}
@@ -56,16 +57,16 @@ a.ic:focus-visible{outline:3px solid var(--line);outline-offset:2px}
 .ev li{display:flex;gap:10px;padding:9px 10px;border-bottom:1px dashed #bbb;font-size:16px;line-height:1.4;word-break:keep-all}
 .ev li:last-child{border-bottom:0}
 .ev .d{flex:none;width:5.6em;font-weight:700}
-.ev .k{flex:none;font-size:12px;color:#fff;padding:1px 5px;height:fit-content;margin-top:2px}
-.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:#555;margin:6px 0 0}
-.lg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;background:var(--c)}
+.ev .k{flex:none;font-size:13px;font-weight:700;color:#fff;padding:1px 6px;height:fit-content;margin-top:2px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--ink);margin:8px 0 0}
+.lg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;background:var(--c)}
 .wbtn{display:block;margin:12px 0 0;padding:14px;text-align:center;background:var(--line);color:#fff;font-weight:800;font-size:18px;text-decoration:none;border:1.5px solid #333}
 .wk{border:1.5px solid #333;margin:14px 0 4px}
 .wk h3{margin:0;padding:8px 10px;font-size:18px;background:var(--line);color:#fff;border-bottom:1.5px solid #333}
 .wk .dy{padding:6px 10px 2px;font-weight:800;font-size:15px;border-top:1px solid #ccc;background:#f6f6f1}
 .wk .dy:first-of-type{border-top:0}
 .wk .it{display:flex;gap:8px;padding:5px 10px;font-size:15px;line-height:1.4;word-break:keep-all}
-.wk .it .k{flex:none;font-size:11px;color:#fff;padding:1px 5px;height:fit-content;margin-top:2px}
+.wk .it .k{flex:none;font-size:13px;font-weight:700;color:#fff;padding:1px 6px;height:fit-content;margin-top:2px}
 .wk .none{padding:10px;color:#666;font-size:15px}
 .wk button{display:block;width:100%;font:inherit;font-size:15px;min-height:44px;border:0;border-top:1px solid #ccc;background:#fff;color:var(--line);font-weight:700}
 .sr{margin:4px 0 0}
@@ -123,7 +124,7 @@ function draw(){
   const it=D.map((d,i)=>[d,i]).sort((x,y)=>rk(x[0])-rk(y[0])||x[1]-y[1]).map(x=>x[0]).filter(d=>!k||d.join(' ').includes(k));
   const card=d=>`<a class="ic" href="${e(d[2])}" target="_blank" rel="noopener"><span class="sq" style="background:${col(d[0])}">${e(SH[d[0]]||d[0])}</span><span class="l">${e(d[1])}</span>${d[3]?`<small>${e(d[3])}</small>`:''}</a>`;
   const gs=[...GM.map(([n],i)=>[n,it.filter(d=>gi(d[0])==i)]),['기타',it.filter(d=>gi(d[0])<0)]].filter(([,a])=>a.length);
-  const h=it.length?`<h2>${k?'자료 검색 결과 '+it.length+'건':'공유 자료'}</h2>`+(k?`<div class="g">${it.map(card).join('')}</div>`:gs.map(([n,a])=>`<h3 class="gh">${e(n)}</h3><div class="g">${a.map(card).join('')}</div>`).join('')):'';
+  const h=it.length?`<h2>${k?'자료 검색 결과 '+it.length+'건':'공유 자료'}</h2>`+(k?`<div class="g">${it.map(card).join('')}</div>`:gs.map(([n,a])=>`<h3 class="gh" style="--c:${(i=>i<0?'#6d4c41':GC[i])(GM.findIndex(g=>g[0]==n))}">${e(n)}</h3><div class="g">${a.map(card).join('')}</div>`).join('')):'';
   L.innerHTML=h||'<p>찾는 자료가 없습니다.</p>';
   document.getElementById('ca').hidden=!!k;
 }
