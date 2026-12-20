@@ -59,6 +59,15 @@ h3.gh::before{content:"";width:10px;height:10px;background:var(--c)}
 .lg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;background:var(--c)}
 .wbtn{display:block;margin:16px 0 0;padding:14px;text-align:center;background:var(--line);color:#fff;font-weight:800;font-size:18px;text-decoration:none;border-radius:6px}
 .sr{margin:4px 0 0}
+.pp{list-style:none;margin:0;padding:0}
+.pp li{padding:10px 4px;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.5}
+.pp .nm{display:block;font-size:18px;font-weight:800}
+.pp .nm small{font-size:15px;font-weight:700;color:var(--sub);margin-left:6px}
+.pp .f{display:flex;gap:8px;word-break:keep-all}
+.pp .f b{flex:none;min-width:5.5em;color:var(--sub);font-weight:700}
+.pp a{color:var(--line);font-weight:700;text-underline-offset:3px}
+.pp .sec{margin:8px 0 2px;font-size:14px;font-weight:800;color:var(--line)}
+.pp .more{color:var(--sub);font-size:15px;padding:8px 4px}
 .warn{margin:10px 0 0;padding:2px 0 2px 10px;border-left:4px solid #c0392b;font-size:15px;color:#9b2c20}
 .g{display:grid;grid-template-columns:minmax(0,1fr)}
 a.ic{display:grid;grid-template-columns:3.6em minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;text-decoration:none;color:var(--ink);padding:12px 0;border-bottom:1px solid var(--rule)}
@@ -76,7 +85,9 @@ a.ic:active{background:var(--tint)}
 <main>
 <input id="q" type="search" placeholder="자료·일정 찾기 (예: 영양수업)" aria-label="자료·일정 찾기">
 <p id="warn" class="warn" hidden></p>
+<div id="pp" class="sr"></div>
 <div id="sr" class="sr"></div>
+<p id="nr" class="sub" hidden>찾는 내용이 없습니다.</p>
 <div id="ca">
 <div class="wk" id="wk"></div>
 <h2 id="calh">학사일정·주요업무 달력</h2><p class="sub">날짜를 누르면 그날 일정이 나와요.</p>
@@ -123,7 +134,7 @@ function draw(){
   const card=d=>`<a class="ic" href="${e(d[2])}" target="_blank" rel="noopener"><span class="sq" style="background:${col(d[0])}">${e(SH[d[0]]||d[0])}</span><span class="l">${e(d[1])}</span>${d[3]?`<small>${e(d[3])}</small>`:''}</a>`;
   const gs=[...GM.map(([n],i)=>[n,it.filter(d=>gi(d[0])==i)]),['기타',it.filter(d=>gi(d[0])<0)]].filter(([,a])=>a.length);
   const h=it.length?`<h2>${k?'자료 검색 결과 '+it.length+'건':'공유 자료'}</h2>`+(k?`<div class="g">${it.map(card).join('')}</div>`:gs.map(([n,a])=>`<h3 class="gh" style="--c:${(i=>i<0?'#6d4c41':GC[i])(GM.findIndex(g=>g[0]==n))}">${e(n)}</h3><div class="g">${a.map(card).join('')}</div>`).join('')):'';
-  L.innerHTML=h||'<p>찾는 자료가 없습니다.</p>';
+  L.innerHTML=h||(k?'':'<p>찾는 자료가 없습니다.</p>');
   document.getElementById('ca').hidden=!!k;
 }
 q.addEventListener('input',draw);
@@ -358,6 +369,44 @@ function srch(){
   o.innerHTML=hit.length?`<h2>일정 검색 결과 ${hit.length}건</h2><ul class="ev panel">${hit.slice(0,50).map(x=>{const a=P(x[0]);return `<li${ME(x)}><span class="d">${a.getFullYear()%100}. ${a.getMonth()+1}. ${a.getDate()}.</span><span class="k" style="background:${KC[x[2]]}">${e(x[2]=='12월 행사'?'자치회':x[2])}</span><span>${e(x[3])}</span></li>`}).join('')}</ul>`:'';
 }
 q.addEventListener('input',srch);
+/* 사람 검색: 공유 자료 목록의 학생 명렬·비상연락망·통학버스 명단 구글 시트를 검색할 때만 읽어 옴. 같은 학생(이름+학년)은 한 카드로 묶음 */
+const PK=d=>['학생 명렬','비상연락망'].includes(d[0])||(d[0]=='통학버스'&&/명단/.test(d[1]));let PPL=null,PPLing=null;
+const nz=x=>String(x||'').replace(/\s+/g,'').trim();
+function people(){
+  if(PPL||PPLing)return PPLing;
+  PPLing=(async()=>{const out=[];
+    for(const d of D.filter(PK)){const id=(d[2].match(/spreadsheets\/d\/([\w-]+)/)||[])[1];if(!id)continue;
+      const tabs=await wtabs(id);
+      await Promise.all(Object.entries(tabs).map(async([tn,gid])=>{let G;try{G=await grab(id,gid,tn)}catch(e){return}
+        const h=G.findIndex(r=>r.some(c=>/^(이름|성명)$/.test(nz(c))));if(h<0)return;
+        const nc=G[h].findIndex(c=>/^(이름|성명)$/.test(nz(c)));
+        const sub=G[h+1]&&!/^\d+$/.test(nz(G[h+1][0]))&&!nz(G[h+1][nc])?G[h+1]:null;
+        let last='';const lab=G[h].map((c,i)=>{const t=nz(c);if(t)last=t;const sb=sub&&nz(sub[i]);return sb?(t&&t.length==1&&sb.length==1?t+sb:(t||last)+' '+sb):t});
+        const bc=lab.findIndex(l=>/^(번호|연번)$/.test(nz(l))),gc=lab.findIndex(l=>/^학년$/.test(nz(l))),tg=(tn.match(/(\d)\s*학년/)||[])[1];
+        for(const r of G.slice(h+(sub?2:1))){const nm=(r[nc]||'').trim();if(!nm||/^(이름|성명)$/.test(nz(nm))||!/[가-힣]/.test(nm))continue;
+          const gr=tg||((r[gc]||'').match(/\d/)||[])[0]||'';
+          out.push({src:d[0],ttl:d[1],tab:tn,gr,no:bc<0?'':(r[bc]||'').trim(),nm,f:r.map((v,i)=>[lab[i]||'',String(v||'').trim()]).filter(([l,v],i)=>v&&i!=nc&&i!=bc&&i!=gc),all:nz(r.join(' ')).replace(/-/g,'')})}}));
+    }
+    PPL=out;return out})();
+  return PPLing;
+}
+function psrch(){
+  const k=q.value.trim(),o=document.getElementById('pp');
+  const nr=()=>{document.getElementById('nr').hidden=!k||!!document.querySelector('#pp li,#sr li,#list a.ic')||(k.length>=2&&!PPL)};
+  if(k.length<2){o.innerHTML='';nr();return}
+  if(!PPL){o.innerHTML='';nr();people().then(()=>{if(q.value.trim()==k)psrch()});return}
+  const kk=nz(k).replace(/-/g,''),keys=new Set(PPL.filter(p=>p.all.includes(kk)).map(p=>p.nm+'|'+p.gr));
+  /* 학년을 모르는 줄은 이름만 같으면 묶음 */
+  const grp=[...keys].map(key=>{const[nm,gr]=key.split('|');return PPL.filter(p=>p.nm==nm&&(p.gr==gr||!p.gr||!gr))});
+  const seen=new Set(),cards=grp.filter(g=>{const id=g.map(p=>PPL.indexOf(p)).sort().join();if(seen.has(id))return false;seen.add(id);return true});
+  cards.sort((x,y)=>(nz(y[0].nm)==nz(k))-(nz(x[0].nm)==nz(k)));
+  if(!cards.length){o.innerHTML='';nr();return}
+  const tel=v=>/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v)?`<a href="tel:${e(v.replace(/-/g,''))}">${e(v)}</a>`:e(v);
+  const card=g=>{const m=g.find(p=>p.src=='학생 명렬')||g[0],gr=g.find(p=>p.gr)?.gr;
+    return `<li><span class="nm">${e(m.nm)}<small>${gr?e(gr)+'학년':''}${m.src=='학생 명렬'&&m.no?' '+e(m.no)+'번':''}</small></span>${g.map(p=>`<div class="sec">${e(p.src=='통학버스'?'통학버스 · '+p.tab:p.src)}</div>${p.f.map(([l,v])=>`<div class="f"><b>${e(l||'기타')}</b><span>${tel(v)}</span></div>`).join('')}`).join('')}</li>`};
+  o.innerHTML=`<h2>사람 검색 결과 ${cards.length}명</h2><ul class="pp">${cards.slice(0,30).map(card).join('')}</ul>${cards.length>30?'<p class="more">30명까지만 보여 줘요. 이름을 더 정확히 입력해 보세요.</p>':''}`;nr();
+}
+q.addEventListener('input',psrch);
 const _cal3=cal;cal=function(){_cal3();week();srch()};
 
 /* 겨울방학 운영 계획 시트: 행사 및 학생 활동, 교직원 동정 */
