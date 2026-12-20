@@ -4,72 +4,72 @@
 <title>직산초 공유 자료</title>
 <link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="직산초 공유자료"><meta name="theme-color" content="#1f5fae">
 <meta name="claude:search" content="학교 교직원용 공유 자료 바로가기 앱. 큰 글씨 버튼을 누르면 구글 시트와 드라이브 자료가 바로 열린다. 맨 위 검색창으로 자료와 일정을 찾고, 자료는 업무·수업·학생·기기 분류로 묶여 있다. 이번 주 일정과 학사 달력이 함께 있는 모바일 링크 모음.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light;--ink:#1a1a1a;--line:#1f5fae}
+:root{color-scheme:light;--ink:#1d2430;--sub:#4a5563;--line:#1f5fae;--tint:#e8f0fb;--hair:#e3e7ee;--bg:#f3f5f9;--hi:#fff1a8;--hib:#e8b400}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Nanum Gothic","Apple SD Gothic Neo",sans-serif;overflow-x:clip}
-.top{border-bottom:4px double var(--line);padding:12px 14px;display:flex;align-items:center;justify-content:center;gap:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:60px}
+.top{background:#fff;padding:18px 16px 12px;display:flex;align-items:center;justify-content:center;gap:14px}
 .top div{text-align:left}
-.top .sc{display:inline-block;border:2px solid var(--line);color:var(--line);font-weight:800;font-size:14px;padding:2px 10px;letter-spacing:2px}
-.top h1{margin:4px 0 0;font-size:30px;font-weight:800;letter-spacing:-1px}
-.top p{margin:0;font-size:14px;color:#666}
-main{max-width:640px;margin:0 auto;padding:12px 14px 30px}
+.top .sc{font-weight:700;font-size:15px;color:var(--line)}
+.top h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.5px;line-height:1.2}
+.logo{display:block;width:60px;height:auto;flex:none}
+.nav{display:flex;background:#fff;border-bottom:1px solid var(--hair);position:sticky;top:0;z-index:5}
+.nav a{flex:1;text-align:center;padding:12px 4px;font-weight:700;font-size:16px;color:var(--line);text-decoration:none;min-height:46px}
+.nav a:focus-visible,.cg div[data-d]:focus-visible,a.ic:focus-visible{outline:3px solid var(--line);outline-offset:-3px}
+main{max-width:640px;margin:0 auto;padding:16px 16px 44px}
 @media(min-width:900px){main{max-width:880px}.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.nav{display:flex;border-bottom:1px solid #ccc;background:#fff;position:sticky;top:0;z-index:5}
-.nav a{flex:1;text-align:center;padding:11px 4px;font-weight:700;font-size:15px;color:var(--line);text-decoration:none;min-height:44px}
-.nav a:focus-visible,.cg div[data-d]:focus-visible{outline:3px solid var(--line);outline-offset:-3px}
-h3.gh{font-size:15px;color:#555;margin:16px 0 6px}
-h3.gh:first-of-type{margin-top:4px}
-html{scroll-padding-top:56px}
-input{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid #999;border-radius:0;background:#fafafa}
-input:focus{outline:2px solid var(--line)}
-h2{font-size:17px;margin:22px 0 10px;padding:0 0 6px;border-bottom:1px solid var(--ink);display:flex;gap:6px;align-items:center}
-h2::before{content:"■";color:var(--line);font-size:13px}
-.g{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-a.ic{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto;text-decoration:none;color:var(--ink);border:1.5px solid #333;background:#fff;min-height:0}
-.sq{grid-row:1/3;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:800;font-size:17px;line-height:1.2;padding:6px 4px;border-right:1.5px solid #333;word-break:keep-all}
-.sq i{font-style:normal;background:#fff;color:#c0392b;border:1.5px solid #c0392b;font-size:13px;padding:0 5px}
-a.ic span.l{padding:9px 12px 2px;font-size:18px;font-weight:700;line-height:1.35;word-break:keep-all}
-a.ic small{font-size:14px;color:#555;line-height:1.4;word-break:keep-all;margin:0 12px;padding:0 0 9px}
-a.ic:active{background:#f3f3ee}
-a.ic:focus-visible{outline:3px solid var(--line);outline-offset:2px}
-.logo{display:block;margin:0;width:72px;height:auto;flex:none}
-.cal{border:1.5px solid #333;margin:16px 0 4px}
-.ch{display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid #333;background:var(--line);color:#fff}
+input{width:100%;font:inherit;font-size:17px;padding:13px 16px;border:1px solid var(--hair);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--line);outline-offset:1px}
+h2{font-size:19px;font-weight:800;margin:34px 0 12px}
+h3.gh{font-size:16px;font-weight:800;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+h3.gh::before{content:"";width:5px;height:18px;border-radius:3px;background:var(--c)}
+.sub{margin:-6px 0 0;font-size:15px;color:var(--sub)}
+.panel,.wk,.cal{background:#fff;border-radius:16px;overflow:hidden}
+.k{flex:none;font-size:13px;font-weight:700;color:#fff;padding:1px 7px;border-radius:6px;height:fit-content;margin-top:3px}
+.me{background:var(--hi);box-shadow:inset 5px 0 var(--hib)}
+.wk{margin:16px 0 0}
+.wk h3{margin:0;padding:16px 18px 2px;font-size:19px}
+.wk .hint{margin:0;padding:0 18px 8px;font-size:14px;color:var(--sub)}
+.wk .hint b{background:var(--hi);font-weight:700;padding:0 4px}
+.wk .dy{padding:12px 18px 4px;font-weight:800;font-size:17px;color:var(--line);border-top:1px solid var(--hair)}
+.wk .it{display:flex;gap:10px;padding:6px 18px;font-size:17px;line-height:1.5;word-break:keep-all}
+.wk .none{padding:2px 18px 12px;color:var(--sub);font-size:16px}
+.wk button{display:block;width:100%;font:inherit;font-size:16px;min-height:52px;border:0;border-top:1px solid var(--hair);background:#fff;color:var(--line);font-weight:700}
+.cal{margin:14px 0 4px}
+.ch{display:flex;align-items:center;justify-content:space-between;padding:6px 4px}
 .ch b{font-size:21px}
-.ch button{font:inherit;font-size:22px;font-weight:800;background:none;border:0;color:#fff;width:52px;height:48px}
-.ch button:disabled{opacity:.3}
-.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.cg div{border-right:1px solid #ccc;border-bottom:1px solid #ccc;min-height:50px;padding:3px 3px 4px;font-size:14px;text-align:center}
-.cg div:nth-child(7n){border-right:0}
-.cg .w{min-height:0;font-weight:700;background:#f2f2ee;font-size:13px;padding:4px 0}
-.cg .su{color:#c0392b}.cg .sa{color:#1f5fae}
-.cg .o{background:#fafafa}
-.cg .td{outline:2px solid #111;outline-offset:-2px;font-weight:800}
+.ch button{font:inherit;font-size:28px;font-weight:700;background:none;border:0;color:var(--line);width:56px;height:52px}
+.ch button:disabled{opacity:.25}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0 6px 8px;gap:2px}
+.cg div{min-height:58px;padding:6px 1px;font-size:16px;text-align:center;border-radius:12px}
+.cg .w{min-height:0;padding:4px 0;font-size:14px;font-weight:700;color:var(--sub)}
+.cg .su{color:#c0392b}.cg .sa{color:var(--line)}
+.cg .td{background:var(--tint);font-weight:800}
+.cg div[data-d]{cursor:pointer}
+.cg .sel{background:var(--line);color:#fff!important;font-weight:800}
 .dots{display:flex;justify-content:center;gap:3px;margin-top:3px;flex-wrap:wrap}
-.dots i{min-width:17px;height:17px;border-radius:9px;font-style:normal;color:#fff;font-size:11px;font-weight:700;line-height:17px;padding:0 3px}
-.cg div[data-d]{cursor:pointer}.cg .sel{background:#e3edf9}
-.lh{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1.5px solid #333;border-top:1.5px solid #333;background:#f2f2ee}
-.lh b{font-size:17px}.lh button{font:inherit;font-size:14px;min-height:44px;padding:0 10px;border:1px solid #333;background:#fff}
+.dots i{min-width:20px;height:20px;border-radius:10px;font-style:normal;color:#fff;font-size:13px;font-weight:700;line-height:20px;padding:0 4px}
+.sel .dots i{box-shadow:0 0 0 1.5px #fff}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--hair)}
+.lh b{font-size:17px}
+.lh button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 14px;border:1px solid var(--hair);border-radius:10px;background:#fff;color:var(--line)}
 .ev{list-style:none;margin:0;padding:0}
-.ev li{display:flex;gap:10px;padding:9px 10px;border-bottom:1px dashed #bbb;font-size:16px;line-height:1.4;word-break:keep-all}
-.ev li:last-child{border-bottom:0}
-.ev .d{flex:none;width:5.6em;font-weight:700}
-.ev .k{flex:none;font-size:12px;color:#fff;padding:1px 5px;height:fit-content;margin-top:2px}
-.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:#555;margin:6px 0 0}
-.lg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;background:var(--c)}
-.wbtn{display:block;margin:12px 0 0;padding:14px;text-align:center;background:var(--line);color:#fff;font-weight:800;font-size:18px;text-decoration:none;border:1.5px solid #333}
-.wk{border:1.5px solid #333;margin:14px 0 4px}
-.wk h3{margin:0;padding:8px 10px;font-size:18px;background:var(--line);color:#fff;border-bottom:1.5px solid #333}
-.wk .dy{padding:6px 10px 2px;font-weight:800;font-size:15px;border-top:1px solid #ccc;background:#f6f6f1}
-.wk .dy:first-of-type{border-top:0}
-.wk .it{display:flex;gap:8px;padding:5px 10px;font-size:15px;line-height:1.4;word-break:keep-all}
-.wk .it .k{flex:none;font-size:11px;color:#fff;padding:1px 5px;height:fit-content;margin-top:2px}
-.wk .none{padding:10px;color:#666;font-size:15px}
-.wk button{display:block;width:100%;font:inherit;font-size:15px;min-height:44px;border:0;border-top:1px solid #ccc;background:#fff;color:var(--line);font-weight:700}
+.ev li{display:flex;gap:10px;padding:10px 16px;border-top:1px solid var(--hair);font-size:17px;line-height:1.5;word-break:keep-all}
+.ev .d{flex:none;width:4.4em;font-weight:700}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--sub);margin:10px 4px 0}
+.lg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;background:var(--c)}
+.wbtn{display:block;margin:16px 0 0;padding:15px;text-align:center;background:var(--line);color:#fff;font-weight:800;font-size:18px;text-decoration:none;border-radius:14px}
 .sr{margin:4px 0 0}
-.note{margin-top:26px;border:1px solid #bbb;background:#f6f6f1;padding:10px 12px;font-size:14px;color:#444}
+.g{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+a.ic{display:grid;grid-template-columns:68px minmax(0,1fr);grid-template-rows:auto auto;text-decoration:none;color:var(--ink);background:#fff;border-radius:14px;overflow:hidden}
+.sq{grid-row:1/3;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:800;font-size:16px;line-height:1.2;padding:6px 4px;word-break:keep-all}
+.sq i{font-style:normal;background:#fff;color:#c0392b;font-size:13px;padding:0 5px;border-radius:4px}
+a.ic span.l{padding:12px 14px 2px;font-size:18px;font-weight:700;line-height:1.4;word-break:keep-all}
+a.ic small{font-size:15px;color:var(--sub);line-height:1.45;word-break:keep-all;margin:0 14px;padding:0 0 12px}
+a.ic:active{background:var(--tint)}
+.note{margin-top:34px;border-radius:14px;background:#fff;padding:14px 16px;font-size:15px;color:var(--sub)}
 .note b{color:#c0392b}
 .note a{color:inherit}
 </style></head><body>
@@ -80,7 +80,7 @@ a.ic:focus-visible{outline:3px solid var(--line);outline-offset:2px}
 <div id="sr" class="sr"></div>
 <div id="ca">
 <div class="wk" id="wk"></div>
-<h2 id="calh">학사일정·주요업무 달력</h2><p style="margin:-4px 0 0;font-size:14px;color:#555">날짜를 누르면 그날 일정이 나와요.</p>
+<h2 id="calh">학사일정·주요업무 달력</h2><p class="sub">날짜를 누르면 그날 일정이 나와요.</p>
 <div class="cal"><div class="ch"><button type="button" id="pv" aria-label="이전 달">‹</button><b id="mt"></b><button type="button" id="nx" aria-label="다음 달">›</button></div><div class="cg" id="cg"></div><div class="lh"><b id="lt"></b><button type="button" id="al"></button></div><ul class="ev" id="ev"></ul></div>
 <div class="lg" id="lg"></div><a id="wb" class="wbtn" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/12MjjKGkFu47zWugMN__SRzeKIENyqOsSSLrW81Y4VRo/edit">✎ 이 달 업무계획 입력하기</a><p id="sync" hidden></p>
 </div>
@@ -123,11 +123,12 @@ function draw(){
   const it=D.map((d,i)=>[d,i]).sort((x,y)=>rk(x[0])-rk(y[0])||x[1]-y[1]).map(x=>x[0]).filter(d=>!k||d.join(' ').includes(k));
   const card=d=>`<a class="ic" href="${e(d[2])}" target="_blank" rel="noopener"><span class="sq" style="background:${col(d[0])}">${e(SH[d[0]]||d[0])}</span><span class="l">${e(d[1])}</span>${d[3]?`<small>${e(d[3])}</small>`:''}</a>`;
   const gs=[...GM.map(([n],i)=>[n,it.filter(d=>gi(d[0])==i)]),['기타',it.filter(d=>gi(d[0])<0)]].filter(([,a])=>a.length);
-  const h=it.length?`<h2>${k?'자료 검색 결과 '+it.length+'건':'공유 자료'}</h2>`+(k?`<div class="g">${it.map(card).join('')}</div>`:gs.map(([n,a])=>`<h3 class="gh">${e(n)}</h3><div class="g">${a.map(card).join('')}</div>`).join('')):'';
+  const h=it.length?`<h2>${k?'자료 검색 결과 '+it.length+'건':'공유 자료'}</h2>`+(k?`<div class="g">${it.map(card).join('')}</div>`:gs.map(([n,a])=>`<h3 class="gh" style="--c:${(i=>i<0?'#6d4c41':GC[i])(GM.findIndex(g=>g[0]==n))}">${e(n)}</h3><div class="g">${a.map(card).join('')}</div>`).join('')):'';
   L.innerHTML=h||'<p>찾는 자료가 없습니다.</p>';
   document.getElementById('ca').hidden=!!k;
 }
 q.addEventListener('input',draw);
+const ME=ev=>ev[2]!='근무'&&/교장|교감/.test(ev[3])?' class="me"':'';
 const KC={'공휴일':'#c0392b','학교행사':'#1f5fae','방학':'#2e7d32','재량휴업일':'#e08a00','12월 행사':'#7a4fa0','업무':'#455a64','방학계획':'#00838f','근무':'#8d6e63'};
 const EV=[
 ['2026-12-01',0,'업무','과학교육원 초청 특강 참석(교장, 14:30~)'],
@@ -238,7 +239,7 @@ var cal=function(){
   document.getElementById('lt').textContent=sel&&!all?(cm+1)+'. '+sel+'.('+'일월화수목금토'[lo.getDay()]+') 일정':(cm+1)+'월 전체 일정';
   document.getElementById('al').textContent=all?'날짜별로 보기':'이 달 전체 보기';
   document.getElementById('ev').innerHTML=ms.map(ev=>{const a=P(ev[0]),b=ev[1]?P(ev[1]):0;const t=(a.getMonth()+1)+'. '+a.getDate()+'.'+(b?'~'+(b.getMonth()!=a.getMonth()?(b.getMonth()+1)+'. ':'')+b.getDate()+'.':'');
-    return `<li><span class="d">${t}</span><span class="k" style="background:${KC[ev[2]]}">${e(ev[2]=='12월 행사'?'자치회':ev[2]=='업무'?'업무':ev[2])}</span><span>${e(ev[3])}</span></li>`}).join('')||'<li>일정이 없습니다.</li>';
+    return `<li${ME(ev)}><span class="d">${t}</span><span class="k" style="background:${KC[ev[2]]}">${e(ev[2]=='12월 행사'?'자치회':ev[2]=='업무'?'업무':ev[2])}</span><span>${e(ev[3])}</span></li>`}).join('')||'<li>일정이 없습니다.</li>';
   document.getElementById('pv').disabled=cy*12+cm<=MIN[0]*12+MIN[1];
   document.getElementById('nx').disabled=cy*12+cm>=MAX[0]*12+MAX[1];
 }
@@ -338,10 +339,11 @@ function week(){
   const t0=new Date(T.getFullYear(),T.getMonth(),T.getDate()),days=[];
   for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const es=DAY[K(d)]||[];if(es.length||i==0)days.push([d,es])}
   const lab=['일','월','화','수','목','금','토'];let cnt=0,lim=wkAll?999:8;
-  let h='<h3>오늘·이번 주 일정</h3>';
+  let h='<h3>오늘·이번 주 일정</h3><p class="hint"><b>노란 줄</b>은 교장·교감 관련 일정이에요.</p>';
   for(const [d,es] of days){if(cnt>=lim)break;h+=`<div class="dy">${d-t0==0?'오늘 ':''}${d.getMonth()+1}. ${d.getDate()}.(${lab[d.getDay()]})</div>`;
     if(!es.length)h+='<div class="none">일정이 없습니다.</div>';
-    for(const e2 of es){if(cnt>=lim)break;cnt++;h+=`<div class="it"><span class="k" style="background:${KC[e2[2]]}">${e(e2[2]=='12월 행사'?'자치회':e2[2])}</span><span>${e(e2[3])}</span></div>`}}
+    for(const e2 of es){if(cnt>=lim)break;cnt++;h+=`<div class="it${ME(e2)?' me':''}"><span class="k" style="background:${KC[e2[2]]}">${e(e2[2]=='12월 행사'?'자치회':e2[2])}</span><span>${e(e2[3])}</span></div>`}}
+  if(!h.includes(' me"'))h=h.replace(/<p class="hint">.*?<\/p>/,'');
   const tot=days.reduce((a,[,es])=>a+es.length,0);
   if(tot>8)h+=`<button type="button" id="wkb">${wkAll?'접기':'이번 주 일정 모두 보기('+tot+'건)'}</button>`;
   const w=document.getElementById('wk');w.innerHTML=h;const b=document.getElementById('wkb');if(b)b.onclick=()=>{wkAll=!wkAll;week()};
@@ -349,7 +351,7 @@ function week(){
 function srch(){
   const k=q.value.trim(),o=document.getElementById('sr');if(!k){o.innerHTML='';return}
   const hit=EV.filter(x=>x[3].includes(k)||x[2].includes(k)).sort((a,b)=>P(a[0])-P(b[0]));
-  o.innerHTML=hit.length?`<h2>일정 검색 결과 ${hit.length}건</h2><ul class="ev" style="border:1.5px solid #333">${hit.slice(0,50).map(x=>{const a=P(x[0]);return `<li><span class="d">${a.getFullYear()%100}. ${a.getMonth()+1}. ${a.getDate()}.</span><span class="k" style="background:${KC[x[2]]}">${e(x[2]=='12월 행사'?'자치회':x[2])}</span><span>${e(x[3])}</span></li>`}).join('')}</ul>`:'';
+  o.innerHTML=hit.length?`<h2>일정 검색 결과 ${hit.length}건</h2><ul class="ev panel">${hit.slice(0,50).map(x=>{const a=P(x[0]);return `<li${ME(x)}><span class="d">${a.getFullYear()%100}. ${a.getMonth()+1}. ${a.getDate()}.</span><span class="k" style="background:${KC[x[2]]}">${e(x[2]=='12월 행사'?'자치회':x[2])}</span><span>${e(x[3])}</span></li>`}).join('')}</ul>`:'';
 }
 q.addEventListener('input',srch);
 const _cal3=cal;cal=function(){_cal3();week();srch()};
