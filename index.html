@@ -30,9 +30,7 @@ h3.gh::before{content:"";width:5px;height:18px;border-radius:3px;background:var(
 .k{flex:none;font-size:13px;font-weight:700;color:#fff;padding:1px 7px;border-radius:6px;height:fit-content;margin-top:3px}
 .me{background:var(--hi);box-shadow:inset 5px 0 var(--hib)}
 .wk{margin:16px 0 0}
-.wk h3{margin:0;padding:16px 18px 2px;font-size:19px}
-.wk .hint{margin:0;padding:0 18px 8px;font-size:14px;color:var(--sub)}
-.wk .hint b{background:var(--hi);font-weight:700;padding:0 4px}
+.wk h3{margin:0;padding:16px 18px 8px;font-size:19px}
 .wk .dy{padding:12px 18px 4px;font-weight:800;font-size:17px;color:var(--line);border-top:1px solid var(--hair)}
 .wk .it{display:flex;gap:10px;padding:6px 18px;font-size:17px;line-height:1.5;word-break:keep-all}
 .wk .none{padding:2px 18px 12px;color:var(--sub);font-size:16px}
@@ -339,11 +337,10 @@ function week(){
   const t0=new Date(T.getFullYear(),T.getMonth(),T.getDate()),days=[];
   for(let i=0;i<7;i++){const d=new Date(t0);d.setDate(d.getDate()+i);const es=DAY[K(d)]||[];if(es.length||i==0)days.push([d,es])}
   const lab=['일','월','화','수','목','금','토'];let cnt=0,lim=wkAll?999:8;
-  let h='<h3>오늘·이번 주 일정</h3><p class="hint"><b>노란 줄</b>은 교장·교감 관련 일정이에요.</p>';
+  let h='<h3>오늘·이번 주 일정</h3>';
   for(const [d,es] of days){if(cnt>=lim)break;h+=`<div class="dy">${d-t0==0?'오늘 ':''}${d.getMonth()+1}. ${d.getDate()}.(${lab[d.getDay()]})</div>`;
     if(!es.length)h+='<div class="none">일정이 없습니다.</div>';
     for(const e2 of es){if(cnt>=lim)break;cnt++;h+=`<div class="it${ME(e2)?' me':''}"><span class="k" style="background:${KC[e2[2]]}">${e(e2[2]=='12월 행사'?'자치회':e2[2])}</span><span>${e(e2[3])}</span></div>`}}
-  if(!h.includes(' me"'))h=h.replace(/<p class="hint">.*?<\/p>/,'');
   const tot=days.reduce((a,[,es])=>a+es.length,0);
   if(tot>8)h+=`<button type="button" id="wkb">${wkAll?'접기':'이번 주 일정 모두 보기('+tot+'건)'}</button>`;
   const w=document.getElementById('wk');w.innerHTML=h;const b=document.getElementById('wkb');if(b)b.onclick=()=>{wkAll=!wkAll;week()};
