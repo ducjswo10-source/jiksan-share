@@ -92,6 +92,7 @@ a.ic:active{background:var(--tint)}
 <main>
 <input id="q" type="search" placeholder="자료·일정·이름 찾기" aria-label="자료·일정·이름 찾기">
 <p id="warn" class="warn" hidden></p>
+<div id="ac" class="sr"></div>
 <div id="pp" class="sr"></div>
 <div id="tt" class="sr"></div>
 <div id="sr" class="sr"></div>
@@ -400,7 +401,7 @@ function people(){
 }
 function psrch(){
   const k=q.value.trim(),o=document.getElementById('pp');
-  const nr=()=>{document.getElementById('nr').hidden=!k||!!document.querySelector('#pp li,#tt table,#tt li,#sr li,#list a.ic')||(k.length>=2&&!PPL)};
+  const nr=()=>{document.getElementById('nr').hidden=!k||!!document.querySelector('#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||(k.length>=2&&!PPL)};
   /* '4-1'·'4학년 1반' 같은 반 검색은 시간표로, 숫자만 넣을 때는 4자리 이상일 때만 사람을 찾음 */
   const kn=nz(k);
   if(k.length<2||/^\d(학년)?-?\d?(반)?$/.test(kn)||(/^[\d-]+$/.test(kn)&&kn.replace(/-/g,'').length<4)){o.innerHTML='';nr();return}
@@ -467,9 +468,39 @@ function tsrch(){
     if(mine||extra)h=`<h2>${e(g)}학년 ${e(c)}반 시간표</h2>${mine?table(mine):''}${extra?`<div class="sec">전담·특별실</div><ul class="tl">${extra}</ul>`:''}`;
   }else if(kq!='시간표'){const hit=TT.filter(b=>nz(b.ttl).includes(kq)||nz(b.tab).includes(kq)).slice(0,6);
     if(hit.length)h=hit.map(b=>`<h2>${e(short(b.ttl))}</h2>${table(b)}`).join('')}
-  o.innerHTML=h;document.getElementById('nr').hidden=!k||!!document.querySelector('#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
+  o.innerHTML=h;document.getElementById('nr').hidden=!k||!!document.querySelector('#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
 }
 q.addEventListener('input',tsrch);
+
+/* 사이트 계정 검색: 공유 자료 목록의 '사이트 계정' 구글 시트를 검색할 때만 읽어 옴. 사이트 이름·비고로 찾거나 '계정'·'비번'을 넣으면 전체 */
+let AC=null,ACing=null;
+function acLoad(){
+  if(AC||ACing)return ACing;
+  ACing=(async()=>{const out=[];
+    for(const d of D.filter(d=>d[0]=='사이트 계정')){const id=(d[2].match(/spreadsheets\/d\/([\w-]+)/)||[])[1];if(!id)continue;
+      const tabs=await wtabs(id);
+      await Promise.all(Object.entries(tabs).map(async([tn,gid])=>{let G;try{G=await grab(id,gid,tn)}catch(e){return}
+        const h=G.findIndex(r=>r.some(c=>nz(c)=='사이트')&&r.some(c=>/비밀번호|비번/.test(nz(c))));if(h<0)return;
+        const col=re=>G[h].findIndex(c=>re.test(nz(c))),sc=col(/^사이트/),ic=col(/아이디|ID/i),pc=col(/비밀번호|비번/),lc=col(/바로가기|주소|링크/),bc=col(/비고/);
+        let last=null;
+        for(let ri=h+1;ri<G.length;ri++){const r=G[ri],v=i=>i<0?'':String(r[i]||'').trim();if(![sc,ic,pc,bc].some(i=>v(i)))continue;
+          const lk=(G.links&&lc>=0&&G.links[ri+','+lc])||(/^https?:\/\//.test(v(lc))?v(lc):'');
+          if(!v(sc)&&last){last.f.push(['아이디',v(ic)],['비고',v(bc)]);if(lk&&!last.lk)last.lk=lk;continue}
+          last={nm:v(sc),lk,f:[['아이디',v(ic)],['비고',v(bc)]],sh:d[2]};out.push(last)}}));
+    }
+    out.forEach(a=>{a.f=a.f.filter(([,x])=>x);a.all=nz(a.nm+' '+a.f.filter(([l])=>l=='비고').map(x=>x[1]).join(' ')).toLowerCase()});
+    const sn=new Set();AC=out.filter(a=>{const k=JSON.stringify([a.nm,a.f]);if(sn.has(k))return false;sn.add(k);return true});return AC})();
+  return ACing;
+}
+function asrch(){
+  const k=q.value.trim(),o=document.getElementById('ac'),kq=nz(k).toLowerCase();
+  if(kq.length<2){o.innerHTML='';return}
+  if(!AC){o.innerHTML='';acLoad().then(()=>{if(q.value.trim()==k)asrch()});return}
+  const hit=/^(사이트)?(계정|비번|비밀번호|아이디)$|^사이트$/.test(kq)?AC:AC.filter(a=>a.all.includes(kq));
+  o.innerHTML=hit.length?`<h2>사이트 계정 ${hit.length}건</h2><ul class="pp">${hit.map(a=>`<li><span class="nm">${a.lk?`<a href="${e(a.lk)}" target="_blank" rel="noopener">${e(a.nm)}</a>`:e(a.nm)}</span>${a.f.map(([l,v])=>`<div class="f"><b>${e(l)}</b><span>${e(v).replace(/\n/g,'<br>')}</span></div>`).join('')}<div class="f"><b>비밀번호</b><span><a href="${e(a.sh)}" target="_blank" rel="noopener">시트에서 보기</a></span></div></li>`).join('')}</ul>`:'';
+  document.getElementById('nr').hidden=!k||!!document.querySelector('#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
+}
+q.addEventListener('input',asrch);
 const _cal3=cal;cal=function(){_cal3();week();srch()};
 
 /* 겨울방학 운영 계획 시트: 행사 및 학생 활동, 교직원 동정 */
