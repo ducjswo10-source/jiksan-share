@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>직산초 공유 자료</title>
-<link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="직산초 공유자료"><meta name="theme-color" content="#1f5fae">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="직산초 공유자료"><meta name="theme-color" content="#1f5fae">
 <meta name="claude:search" content="학교 교직원용 공유 자료 바로가기 앱. 큰 글씨 버튼을 누르면 구글 시트와 드라이브 자료가 바로 열린다. 맨 위 검색창으로 자료와 일정을 찾고, 자료는 업무·수업·학생·기기 분류로 묶여 있다. 이번 주 일정과 학사 달력이 함께 있는 모바일 링크 모음.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -86,6 +86,8 @@ a.ic:active{background:var(--tint)}
 .note{margin-top:34px;border-top:4px double var(--line);padding:14px 0 0;font-size:15px;color:var(--sub)}
 .note b{color:#c0392b}
 .note a{color:inherit}
+.inst{margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--rule);font-size:15px;color:var(--sub)}
+.inst button{display:block;width:100%;min-height:48px;margin:0 0 8px;font:inherit;font-size:17px;font-weight:800;color:var(--line);background:#fff;border:1.5px solid var(--line);border-radius:6px}
 </style></head><body>
 <div class="top"><img class="logo" src="logo.png" alt="직산초등학교 교표"><div><span class="sc">직산초등학교</span><h1>공유 자료 모음</h1></div></div>
 <nav class="nav"><a href="#wk">이번 주</a><a href="#calh">달력</a><a href="#list">공유 자료</a></nav>
@@ -104,6 +106,7 @@ a.ic:active{background:var(--tint)}
 <div class="lg" id="lg"></div><a id="wb" class="wbtn" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/12MjjKGkFu47zWugMN__SRzeKIENyqOsSSLrW81Y4VRo/edit">✎ 이 달 업무계획 입력하기</a><p id="sync" hidden></p>
 </div>
 <div id="list"></div>
+<div class="inst" id="inst"><button type="button" id="instb" hidden>바탕 화면·홈 화면에 앱으로 설치</button><span id="insth">홈 화면에 앱으로 두기: 아이폰은 사파리 아래 공유 단추 → '홈 화면에 추가', 갤럭시는 크롬 메뉴(⋮) → '홈 화면에 추가', 컴퓨터는 크롬·엣지 주소창 오른쪽 설치 단추(⊕)를 누르세요.</span></div>
 <div class="note"><b>교직원끼리만 공유해 주세요.</b> 개인정보가 든 자료가 있으니 각별히 조심해 주세요.<br>만든이 : 교사 김여진<br>원본: <a href="https://docs.google.com/spreadsheets/d/1LUGAbgt1sDHtnXckc9CM-mPg9amiLnFJX7trOESigWE/edit">2026 직산초 공유 자료 모음</a></div>
 </main>
 <script>
@@ -533,5 +536,13 @@ cal();
 addEventListener('claude:export',ev=>ev.detail.setRows('#list',D.map((d,i)=>({순:i+1,구분:d[0],자료명:d[1],링크:d[2],비고:d[3]}))));
 draw();
 }
+</script>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+(()=>{const box=document.getElementById('inst'),b=document.getElementById('instb');let ev=null;
+  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){box.hidden=true;return}
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+  b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidden=true};
+  addEventListener('appinstalled',()=>{box.hidden=true});})();
 </script>
 </body></html>
