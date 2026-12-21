@@ -485,8 +485,8 @@ function acLoad(){
         let last=null;
         for(let ri=h+1;ri<G.length;ri++){const r=G[ri],v=i=>i<0?'':String(r[i]||'').trim();if(![sc,ic,pc,bc].some(i=>v(i)))continue;
           const lk=(G.links&&lc>=0&&G.links[ri+','+lc])||(/^https?:\/\//.test(v(lc))?v(lc):'');
-          if(!v(sc)&&last){last.f.push(['아이디',v(ic)],['비고',v(bc)]);if(lk&&!last.lk)last.lk=lk;continue}
-          last={nm:v(sc),lk,f:[['아이디',v(ic)],['비고',v(bc)]],sh:d[2]};out.push(last)}}));
+          if(!v(sc)&&last){last.f.push(['아이디',v(ic)],['비밀번호',v(pc)],['비고',v(bc)]);if(lk&&!last.lk)last.lk=lk;continue}
+          last={nm:v(sc),lk,f:[['아이디',v(ic)],['비밀번호',v(pc)],['비고',v(bc)]],sh:d[2]};out.push(last)}}));
     }
     out.forEach(a=>{a.f=a.f.filter(([,x])=>x);a.all=nz(a.nm+' '+a.f.filter(([l])=>l=='비고').map(x=>x[1]).join(' ')).toLowerCase()});
     const sn=new Set();AC=out.filter(a=>{const k=JSON.stringify([a.nm,a.f]);if(sn.has(k))return false;sn.add(k);return true});return AC})();
@@ -497,7 +497,7 @@ function asrch(){
   if(kq.length<2){o.innerHTML='';return}
   if(!AC){o.innerHTML='';acLoad().then(()=>{if(q.value.trim()==k)asrch()});return}
   const hit=/^(사이트)?(계정|비번|비밀번호|아이디)$|^사이트$/.test(kq)?AC:AC.filter(a=>a.all.includes(kq));
-  o.innerHTML=hit.length?`<h2>사이트 계정 ${hit.length}건</h2><ul class="pp">${hit.map(a=>`<li><span class="nm">${a.lk?`<a href="${e(a.lk)}" target="_blank" rel="noopener">${e(a.nm)}</a>`:e(a.nm)}</span>${a.f.map(([l,v])=>`<div class="f"><b>${e(l)}</b><span>${e(v).replace(/\n/g,'<br>')}</span></div>`).join('')}<div class="f"><b>비밀번호</b><span><a href="${e(a.sh)}" target="_blank" rel="noopener">시트에서 보기</a></span></div></li>`).join('')}</ul>`:'';
+  o.innerHTML=hit.length?`<h2>사이트 계정 ${hit.length}건</h2><ul class="pp">${hit.map(a=>`<li><span class="nm">${a.lk?`<a href="${e(a.lk)}" target="_blank" rel="noopener">${e(a.nm)}</a>`:e(a.nm)}</span>${a.f.map(([l,v])=>`<div class="f"><b>${e(l)}</b><span>${e(v).replace(/\n/g,'<br>')}</span></div>`).join('')}</li>`).join('')}</ul>`:'';
   document.getElementById('nr').hidden=!k||!!document.querySelector('#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
 }
 q.addEventListener('input',asrch);
