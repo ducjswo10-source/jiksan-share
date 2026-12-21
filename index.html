@@ -400,7 +400,9 @@ function people(){
 function psrch(){
   const k=q.value.trim(),o=document.getElementById('pp');
   const nr=()=>{document.getElementById('nr').hidden=!k||!!document.querySelector('#pp li,#tt table,#tt li,#sr li,#list a.ic')||(k.length>=2&&!PPL)};
-  if(k.length<2){o.innerHTML='';nr();return}
+  /* '4-1'·'4학년 1반' 같은 반 검색은 시간표로, 숫자만 넣을 때는 4자리 이상일 때만 사람을 찾음 */
+  const kn=nz(k);
+  if(k.length<2||/^\d(학년)?-?\d?(반)?$/.test(kn)||(/^[\d-]+$/.test(kn)&&kn.replace(/-/g,'').length<4)){o.innerHTML='';nr();return}
   if(!PPL){o.innerHTML='<p class="more">사람 찾는 중…</p>';nr();people().then(()=>{if(q.value.trim()==k)psrch()});return}
   const kk=nz(k).replace(/-/g,''),keys=new Set(PPL.filter(p=>p.all.includes(kk)).map(p=>p.nm+'|'+p.gr));
   /* 학년을 모르는 줄은 이름만 같으면 묶음 */
