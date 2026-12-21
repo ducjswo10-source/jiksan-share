@@ -394,7 +394,7 @@ function psrch(){
   const k=q.value.trim(),o=document.getElementById('pp');
   const nr=()=>{document.getElementById('nr').hidden=!k||!!document.querySelector('#pp li,#sr li,#list a.ic')||(k.length>=2&&!PPL)};
   if(k.length<2){o.innerHTML='';nr();return}
-  if(!PPL){o.innerHTML='';nr();people().then(()=>{if(q.value.trim()==k)psrch()});return}
+  if(!PPL){o.innerHTML='<p class="more">사람 찾는 중…</p>';nr();people().then(()=>{if(q.value.trim()==k)psrch()});return}
   const kk=nz(k).replace(/-/g,''),keys=new Set(PPL.filter(p=>p.all.includes(kk)).map(p=>p.nm+'|'+p.gr));
   /* 학년을 모르는 줄은 이름만 같으면 묶음 */
   const grp=[...keys].map(key=>{const[nm,gr]=key.split('|');return PPL.filter(p=>p.nm==nm&&(p.gr==gr||!p.gr||!gr))});
@@ -402,8 +402,21 @@ function psrch(){
   cards.sort((x,y)=>(nz(y[0].nm)==nz(k))-(nz(x[0].nm)==nz(k)));
   if(!cards.length){o.innerHTML='';nr();return}
   const tel=v=>/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v)?`<a href="tel:${e(v.replace(/-/g,''))}">${e(v)}</a>`:e(v);
+  /* 카드 줄이기: 요일별 칸은 한 줄로 묶고(같은 값은 월~수처럼), 이름표는 띄어 쓰고, 겹치는 정류장·사는 곳은 한 번만 */
+  const DW='월화수목금',LB={'현재명단등교':'현재 등교','현재명단하교':'현재 하교','등교정류장':'등교 정류장','하교정류장':'하교 정류장','사는곳':'사는 곳'};
+  const days=m=>{const ks=Object.keys(m).sort((a,b)=>DW.indexOf(a)-DW.indexOf(b)),out=[];
+    for(const d of ks){const l=out[out.length-1];if(l&&l.v==m[d]&&DW.indexOf(d)==DW.indexOf(l.b)+1)l.b=d;else out.push({a:d,b:d,v:m[d]})}
+    return out.length==1&&ks.length==5?out[0].v+' (월~금)':out.map(x=>(x.a==x.b?x.a:x.a+'~'+x.b)+' '+x.v).join('\n')};
+  const tidy=f=>{const ha={},af={},r=[];let hi=-1,ai=-1;
+    f.forEach(([l,v])=>{const t=nz(l),m1=t.match(/^하교([월화수목금])$/),m2=t.match(/^([월화수목금])요일하교후$/);
+      if(m1){ha[m1[1]]=v;if(hi<0)hi=r.length,r.push(null)}else if(m2){af[m2[1]]=v;if(ai<0)ai=r.length,r.push(null)}else r.push([LB[t]||l,v])});
+    if(hi>=0)r[hi]=['하교 차량',days(ha)];if(ai>=0)r[ai]=['하교 후',days(af)];
+    const fv=n=>r.find(x=>x&&x[0]==n),up=fv('등교 정류장'),dn=fv('하교 정류장');
+    if(up&&dn&&up[1]==dn[1]){up[0]='정류장';r.splice(r.indexOf(dn),1)}
+    const st=fv('정류장')||up,home=fv('사는 곳');if(st&&home&&home[1]==st[1])r.splice(r.indexOf(home),1);
+    const cur=r.filter(x=>x&&/^현재/.test(x[0]));return [...cur,...r.filter(x=>x&&!cur.includes(x))]};
   const card=g=>{const m=g.find(p=>p.src=='학생 명렬')||g[0],gr=g.find(p=>p.gr)?.gr;
-    return `<li><span class="nm">${e(m.nm)}<small>${gr?e(gr)+'학년':''}${m.src=='학생 명렬'&&m.no?' '+e(m.no)+'번':''}</small></span>${g.map(p=>`<div class="sec">${e(p.src=='통학버스'?'통학버스 · '+p.tab:p.src)}</div>${p.f.map(([l,v])=>`<div class="f"><b>${e(l||'기타')}</b><span>${tel(v)}</span></div>`).join('')}`).join('')}</li>`};
+    return `<li><span class="nm">${e(m.nm)}<small>${gr?e(gr)+'학년':''}${m.src=='학생 명렬'&&m.no?' '+e(m.no)+'번':''}</small></span>${[...g].sort((x,y)=>(x.src=='통학버스')-(y.src=='통학버스')).map(p=>`<div class="sec">${e(p.src=='통학버스'?'통학버스 · '+p.tab:p.src)}</div>${tidy(p.f).map(([l,v])=>`<div class="f"><b>${e(l||'기타')}</b><span>${v.split('\n').map(tel).join('<br>')}</span></div>`).join('')}`).join('')}</li>`};
   o.innerHTML=`<h2>사람 검색 결과 ${cards.length}명</h2><ul class="pp">${cards.slice(0,30).map(card).join('')}</ul>${cards.length>30?'<p class="more">30명까지만 보여 줘요. 이름을 더 정확히 입력해 보세요.</p>':''}`;nr();
 }
 q.addEventListener('input',psrch);
