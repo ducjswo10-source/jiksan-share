@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>직산초 공유 자료</title>
-<link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="직산초 공유자료"><meta name="theme-color" content="#1f5fae">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="직산초 공유자료"><meta name="theme-color" content="#1f5fae">
 <meta name="claude:search" content="학교 교직원용 공유 자료 바로가기 앱. 큰 글씨 버튼을 누르면 구글 시트와 드라이브 자료가 바로 열린다. 맨 위 검색창으로 자료와 일정을 찾고, 자료는 업무·수업·학생·기기 분류로 묶여 있다. 이번 주 일정과 학사 달력이 함께 있는 모바일 링크 모음.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -19,7 +19,8 @@ html{scroll-padding-top:60px}
 .nav a{flex:1;text-align:center;padding:12px 4px;font-weight:700;font-size:16px;color:var(--line);text-decoration:none;min-height:46px}
 .nav a:focus-visible,.cg div[data-d]:focus-visible,a.ic:focus-visible{outline:3px solid var(--line);outline-offset:-3px}
 main{max-width:640px;margin:0 auto;padding:12px 16px 44px}
-@media(min-width:900px){main{max-width:880px}.g{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+.nav{padding:0 max(0px,calc((100% - 640px)/2))}
+@media(min-width:900px){main{max-width:880px}.nav{padding:0 calc((100% - 880px)/2)}.g{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
 input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink)}
 input:focus{outline:2px solid var(--line);outline-offset:0;border-color:var(--line)}
 h2,.wk h3{font-size:19px;font-weight:800;color:var(--line);margin:34px 0 0;padding:0 0 6px;border-bottom:2px solid var(--line)}
@@ -85,12 +86,15 @@ a.ic:active{background:var(--tint)}
 .note{margin-top:34px;border-top:4px double var(--line);padding:14px 0 0;font-size:15px;color:var(--sub)}
 .note b{color:#c0392b}
 .note a{color:inherit}
+.inst{margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--rule);font-size:15px;color:var(--sub)}
+.inst button{display:block;width:100%;min-height:48px;margin:0 0 8px;font:inherit;font-size:17px;font-weight:800;color:var(--line);background:#fff;border:1.5px solid var(--line);border-radius:6px}
 </style></head><body>
 <div class="top"><img class="logo" src="logo.png" alt="직산초등학교 교표"><div><span class="sc">직산초등학교</span><h1>공유 자료 모음</h1></div></div>
 <nav class="nav"><a href="#wk">이번 주</a><a href="#calh">달력</a><a href="#list">공유 자료</a></nav>
 <main>
 <input id="q" type="search" placeholder="자료·일정·이름 찾기" aria-label="자료·일정·이름 찾기">
 <p id="warn" class="warn" hidden></p>
+<div id="ac" class="sr"></div>
 <div id="pp" class="sr"></div>
 <div id="tt" class="sr"></div>
 <div id="sr" class="sr"></div>
@@ -102,6 +106,7 @@ a.ic:active{background:var(--tint)}
 <div class="lg" id="lg"></div><a id="wb" class="wbtn" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/12MjjKGkFu47zWugMN__SRzeKIENyqOsSSLrW81Y4VRo/edit">✎ 이 달 업무계획 입력하기</a><p id="sync" hidden></p>
 </div>
 <div id="list"></div>
+<div class="inst" id="inst"><button type="button" id="instb" hidden>바탕 화면·홈 화면에 앱으로 설치</button><span id="insth">홈 화면에 앱으로 두기: 아이폰은 사파리 아래 공유 단추 → '홈 화면에 추가', 갤럭시는 크롬 메뉴(⋮) → '홈 화면에 추가', 컴퓨터는 크롬·엣지 주소창 오른쪽 설치 단추(⊕)를 누르세요.</span></div>
 <div class="note"><b>교직원끼리만 공유해 주세요.</b> 개인정보가 든 자료가 있으니 각별히 조심해 주세요.<br>만든이 : 교사 김여진<br>원본: <a href="https://docs.google.com/spreadsheets/d/1LUGAbgt1sDHtnXckc9CM-mPg9amiLnFJX7trOESigWE/edit">2026 직산초 공유 자료 모음</a></div>
 </main>
 <script>
@@ -399,7 +404,7 @@ function people(){
 }
 function psrch(){
   const k=q.value.trim(),o=document.getElementById('pp');
-  const nr=()=>{document.getElementById('nr').hidden=!k||!!document.querySelector('#pp li,#tt table,#tt li,#sr li,#list a.ic')||(k.length>=2&&!PPL)};
+  const nr=()=>{document.getElementById('nr').hidden=!k||!!document.querySelector('#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||(k.length>=2&&!PPL)};
   /* '4-1'·'4학년 1반' 같은 반 검색은 시간표로, 숫자만 넣을 때는 4자리 이상일 때만 사람을 찾음 */
   const kn=nz(k);
   if(k.length<2||/^\d(학년)?-?\d?(반)?$/.test(kn)||(/^[\d-]+$/.test(kn)&&kn.replace(/-/g,'').length<4)){o.innerHTML='';nr();return}
@@ -466,9 +471,39 @@ function tsrch(){
     if(mine||extra)h=`<h2>${e(g)}학년 ${e(c)}반 시간표</h2>${mine?table(mine):''}${extra?`<div class="sec">전담·특별실</div><ul class="tl">${extra}</ul>`:''}`;
   }else if(kq!='시간표'){const hit=TT.filter(b=>nz(b.ttl).includes(kq)||nz(b.tab).includes(kq)).slice(0,6);
     if(hit.length)h=hit.map(b=>`<h2>${e(short(b.ttl))}</h2>${table(b)}`).join('')}
-  o.innerHTML=h;document.getElementById('nr').hidden=!k||!!document.querySelector('#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
+  o.innerHTML=h;document.getElementById('nr').hidden=!k||!!document.querySelector('#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
 }
 q.addEventListener('input',tsrch);
+
+/* 사이트 계정 검색: 공유 자료 목록의 '사이트 계정' 구글 시트를 검색할 때만 읽어 옴. 사이트 이름·비고로 찾거나 '계정'·'비번'을 넣으면 전체 */
+let AC=null,ACing=null;
+function acLoad(){
+  if(AC||ACing)return ACing;
+  ACing=(async()=>{const out=[];
+    for(const d of D.filter(d=>d[0]=='사이트 계정')){const id=(d[2].match(/spreadsheets\/d\/([\w-]+)/)||[])[1];if(!id)continue;
+      const tabs=await wtabs(id);
+      await Promise.all(Object.entries(tabs).map(async([tn,gid])=>{let G;try{G=await grab(id,gid,tn)}catch(e){return}
+        const h=G.findIndex(r=>r.some(c=>nz(c)=='사이트')&&r.some(c=>/비밀번호|비번/.test(nz(c))));if(h<0)return;
+        const col=re=>G[h].findIndex(c=>re.test(nz(c))),sc=col(/^사이트/),ic=col(/아이디|ID/i),pc=col(/비밀번호|비번/),lc=col(/바로가기|주소|링크/),bc=col(/비고/);
+        let last=null;
+        for(let ri=h+1;ri<G.length;ri++){const r=G[ri],v=i=>i<0?'':String(r[i]||'').trim();if(![sc,ic,pc,bc].some(i=>v(i)))continue;
+          const lk=(G.links&&lc>=0&&G.links[ri+','+lc])||(/^https?:\/\//.test(v(lc))?v(lc):'');
+          if(!v(sc)&&last){last.f.push(['아이디',v(ic)],['비밀번호',v(pc)],['비고',v(bc)]);if(lk&&!last.lk)last.lk=lk;continue}
+          last={nm:v(sc),lk,f:[['아이디',v(ic)],['비밀번호',v(pc)],['비고',v(bc)]],sh:d[2]};out.push(last)}}));
+    }
+    out.forEach(a=>{a.f=a.f.filter(([,x])=>x);a.all=nz(a.nm+' '+a.f.filter(([l])=>l=='비고').map(x=>x[1]).join(' ')).toLowerCase()});
+    const sn=new Set();AC=out.filter(a=>{const k=JSON.stringify([a.nm,a.f]);if(sn.has(k))return false;sn.add(k);return true});return AC})();
+  return ACing;
+}
+function asrch(){
+  const k=q.value.trim(),o=document.getElementById('ac'),kq=nz(k).toLowerCase();
+  if(kq.length<2){o.innerHTML='';return}
+  if(!AC){o.innerHTML='';acLoad().then(()=>{if(q.value.trim()==k)asrch()});return}
+  const hit=/^(사이트)?(계정|비번|비밀번호|아이디)$|^사이트$/.test(kq)?AC:AC.filter(a=>a.all.includes(kq));
+  o.innerHTML=hit.length?`<h2>사이트 계정 ${hit.length}건</h2><ul class="pp">${hit.map(a=>`<li><span class="nm">${a.lk?`<a href="${e(a.lk)}" target="_blank" rel="noopener">${e(a.nm)}</a>`:e(a.nm)}</span>${a.f.map(([l,v])=>`<div class="f"><b>${e(l)}</b><span>${e(v).replace(/\n/g,'<br>')}</span></div>`).join('')}</li>`).join('')}</ul>`:'';
+  document.getElementById('nr').hidden=!k||!!document.querySelector('#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
+}
+q.addEventListener('input',asrch);
 const _cal3=cal;cal=function(){_cal3();week();srch()};
 
 /* 겨울방학 운영 계획 시트: 행사 및 학생 활동, 교직원 동정 */
@@ -501,5 +536,13 @@ cal();
 addEventListener('claude:export',ev=>ev.detail.setRows('#list',D.map((d,i)=>({순:i+1,구분:d[0],자료명:d[1],링크:d[2],비고:d[3]}))));
 draw();
 }
+</script>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+(()=>{const box=document.getElementById('inst'),b=document.getElementById('instb');let ev=null;
+  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){box.hidden=true;return}
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+  b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidden=true};
+  addEventListener('appinstalled',()=>{box.hidden=true});})();
 </script>
 </body></html>
