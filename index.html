@@ -74,6 +74,11 @@ h3.gh::before{content:"";width:10px;height:10px;background:var(--c)}
 .tt tbody th{width:2.4em;color:var(--sub);font-weight:700}
 .tt .td{background:var(--tint);font-weight:700}
 .tl{list-style:none;margin:0 0 6px;padding:0}.tl li{padding:6px 4px;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.5}.tl b{color:var(--line);margin-right:6px}
+.bb .dy{display:flex;gap:6px;margin:6px 0}.bb .dy button{flex:1;min-height:44px;font:inherit;font-size:16px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--line);border-radius:4px}.bb .dy button.on{background:var(--line);color:#fff}
+.bb .tt th,.bb .tt td{overflow-wrap:anywhere}
+.bb .run{margin:10px 0 2px;font-size:17px;font-weight:800;color:var(--line);border-bottom:2px solid var(--line);padding-bottom:2px}
+.bb .stp{padding:6px 4px;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.55;word-break:keep-all}.bb .stp b{display:inline-block;min-width:6.5em;color:#333;font-weight:800}
+.bb .stp span{color:#555;font-weight:700}
 .pp .more{color:var(--sub);font-size:15px;padding:8px 4px}
 .warn{margin:10px 0 0;padding:2px 0 2px 10px;border-left:4px solid #c0392b;font-size:15px;color:#9b2c20}
 .g{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -94,6 +99,7 @@ a.ic:active{background:var(--tint)}
 <main>
 <input id="q" type="search" placeholder="예) 아이스크림몰, 김여진, 4-1, 연수" aria-label="자료·일정·이름·사이트 계정 찾기">
 <p id="warn" class="warn" hidden></p>
+<div id="bb" class="sr"></div>
 <div id="ac" class="sr"></div>
 <div id="pp" class="sr"></div>
 <div id="tt" class="sr"></div>
@@ -381,6 +387,86 @@ function srch(){
   o.innerHTML=hit.length?`<h2>일정 검색 결과 ${hit.length}건</h2><ul class="ev panel">${hit.slice(0,50).map(x=>{const a=P(x[0]);return `<li${ME(x)}><span class="d">${a.getFullYear()%100}. ${a.getMonth()+1}. ${a.getDate()}.</span><span class="k" style="background:${KC[x[2]]}">${e(x[2]=='12월 행사'?'자치회':x[2])}</span><span>${e(x[3])}</span></li>`}).join('')}</ul>`:'';
 }
 q.addEventListener('input',srch);
+/* 통학버스 검색: '45인승'·'25인승'·'통학버스'를 넣으면 공유 자료 목록의 '통학버스' 중 제목에 '명단'이 든 시트(지금 운행 중인 명단)를 읽어
+   운행 시간 표, 방학식·겨울방학 운행, 회차·정류장별 탑승 학생(하교는 요일 단추)을 보여 줌 */
+const BQ=k=>/^(45|25)(인승)?(버스|차량|명단)?$|^(통학)?(버스|차량)(시간|명단)?$|^통학(버스|차량)/.test(k);
+let BB=null,BBing=null,BDAY=null;
+function bbLoad(){
+  if(BB||BBing)return BBing;
+  BBing=(async()=>{const out=[];
+    for(const d of D.filter(d=>d[0]=='통학버스'&&/명단/.test(d[1]))){const id=(d[2].match(/spreadsheets\/d\/([\w-]+)/)||[])[1];if(!id)continue;
+      const tabs=await wtabs(id);
+      await Promise.all(Object.entries(tabs).map(async([tn,gid],ti)=>{try{out.push({d,tn,ti,G:await grab(id,gid,tn)})}catch(e){}}));
+    }
+    BB=out.sort((a,b)=>a.ti-b.ti);return BB})();
+  return BBing;
+}
+function bsrch(){
+  const k=q.value.trim(),o=document.getElementById('bb'),kq=nz(k);
+  if(!BQ(kq)){o.innerHTML='';return}
+  if(!BB){o.innerHTML='<p class="more">통학버스 명단 읽는 중…</p>';bbLoad().then(()=>{if(q.value.trim()==k)bsrch()});return}
+  if(!BB.length){o.innerHTML='';return}
+  const bus=(kq.match(/^(45|25)/)||[])[1],BUS=bus?[bus+'인승']:['45인승','25인승'],cl=x=>String(x||'').trim();
+  const rowsOf=G=>G.map(r=>r.map(cl)),sh=x=>x.replace(/아파트(?=\s|$)/g,'').replace('희홍밸러뷰','희홍').replace('학교 출발','출발').replace('학교 도착','도착').replace('느르머리길','느르머리');
+  let h='';const src=BB[0].d;
+  /* 1) 운행 시간: '…인승 운행 시간' 제목 아래 '구분' 머리글 표 */
+  const tm=BB.find(t=>nz(t.tn)=='운행시간');
+  if(tm){const R=rowsOf(tm.G);
+    for(const b of BUS){const ti=R.findIndex(r=>nz(r[0]).startsWith(b)&&/시간/.test(r[0]));if(ti<0)continue;
+      const hi=R.findIndex((r,i)=>i>ti&&nz(r[0])=='구분');if(hi<0)continue;const hd=R[hi].filter(Boolean),body=[];
+      for(let j=hi+1;j<R.length&&R[j].some(Boolean);j++)body.push(R[j]);
+      const note=R.slice(hi+1).find(r=>r[0]&&!r[1]&&r[0].startsWith(b));
+      h+=`<h2>${e(b)} 운행 시간</h2><table class="tt"><thead><tr>${hd.map(x=>`<th>${e(sh(x))}</th>`).join('')}</tr></thead><tbody>${body.map(r=>`<tr>${r.slice(0,hd.length).map((x,i)=>i<2?`<th>${e(x)}</th>`:`<td>${e(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>${note?`<p class="more">${e(note[0])}</p>`:''}`}
+  }
+  let vac='';
+  /* 2) 방학식·겨울방학 운행(최신 탭): 다른 차만 말하는 덩어리는 빼고, 표는 그 차 줄만 */
+  const wv=BB.find(t=>/겨울방학/.test(t.tn)&&/시간/.test(t.tn)&&/최신/.test(t.tn))||BB.find(t=>/겨울방학/.test(t.tn)&&/시간/.test(t.tn));
+  if(wv){const R0=rowsOf(wv.G),t0=R0.findIndex(r=>r.some(Boolean)),R=R0.slice(t0+1),blk=[];let cur=[];
+    for(const r of R){const t=r.filter(Boolean).join(' ');if(!t||/^[①②③④]/.test(t)){if(cur.length)blk.push(cur);cur=t?[r]:[];continue}cur.push(r)}
+    if(cur.length)blk.push(cur);let li='';
+    for(const B of blk){const txt=B.map(r=>r.join(' ')).join(' '),men=['45인승','25인승'].filter(x=>txt.includes(x));
+      if(men.length&&!men.some(x=>BUS.includes(x)))continue;
+      let lab='';const tbl=[];
+      const flush=()=>{if(!tbl.length)return;const hd=tbl[0];li+=`<li><table class="tt"><tbody>${tbl.map((r,i)=>`<tr>${r.map(x=>i==0||/^(등교|하교)$/.test(r[0])?`<th>${e(sh(x))}</th>`:`<td>${e(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></li>`;tbl.length=0};
+      for(const r of B){const n=r.filter(Boolean).length;
+        if(n<2){flush();li+=`<li>${e(r.filter(Boolean)[0])}</li>`;continue}
+        const w=r.slice(0,r.reduce((m,x,i)=>x?i+1:m,0));
+        if(/^\d+인승$/.test(nz(w[0])))lab=nz(w[0]);
+        if(!tbl.length||nz(w[0])=='구분'){tbl.push(w);continue}
+        if(lab&&!BUS.includes(lab))continue;tbl.push(w)}
+      flush()}
+    if(li)vac=`<h2>방학식·겨울방학 운행</h2><ul class="tl">${li}</ul>`;
+  }
+  /* 3) 탑승 학생: 학년 탭의 등교·하교(요일) 칸에서 이 차를 타는 학생을 회차·정류장별로 */
+  if(bus){const days='월화수목금',td=new Date().getDay(),dy=BDAY||days[td>=1&&td<=5?td-1:0],B=bus+'인승';
+    const up={},dn={},grp=(m,run,stop,who)=>{((m[run]??={})[stop||'정류장 미정']??=[]).push(who)};
+    for(const t of BB){const g=(t.tn.match(/(\d)\s*학년/)||[])[1];if(!g)continue;const R=rowsOf(t.G);
+      const hi=R.findIndex(r=>r.some(c=>/^(이름|성명)$/.test(nz(c))));if(hi<0)continue;const H=R[hi].map(nz),col=re=>H.findIndex(x=>re.test(x));
+      const nc=col(/^(이름|성명)$/),uc=col(/^등교$/),us=col(/^등교정류장$/),dc=col(new RegExp('^하교'+dy+'$')),ds=col(/^하교정류장$/);
+      for(const r of R.slice(hi+1)){const nm=r[nc];if(!nm||!/[가-힣]/.test(nm))continue;const who=g+' '+nm;
+        if(uc>=0&&nz(r[uc]).startsWith(B))grp(up,'등교 '+(nz(r[uc]).slice(B.length).replace(/^(\d)차$/,'$1차')||''),r[us],who);
+        if(dc>=0&&nz(r[dc]).startsWith(B))grp(dn,'하교 '+(nz(r[dc]).slice(B.length)||''),r[ds],who)}}
+    const sec=m=>Object.keys(m).sort().map(run=>{const st=m[run],n=Object.values(st).reduce((a,x)=>a+x.length,0);
+      return `<div class="run">${e(run.trim())} · ${n}명</div>${Object.keys(st).sort().map(s=>`<div class="stp"><b>${e(s)} ${st[s].length}명</b> <span>${e(st[s].join(', '))}</span></div>`).join('')}`}).join('');
+    const nu=Object.keys(up).length,nd=Object.keys(dn).length;
+    h+=`<h2>${e(B)} 탑승 학생</h2>${nu?sec(up):'<p class="more">등교 탑승 학생 없음</p>'}
+      <div class="run">하교 요일</div><div class="dy">${[...days].map(x=>`<button type="button" data-d="${x}"${x==dy?' class="on"':''}>${x}</button>`).join('')}</div>
+      ${nd?sec(dn):`<p class="more">${e(dy)}요일 하교 탑승 학생 없음</p>`}<p class="more">학년·이름 순. 숫자는 학년이에요.</p>`;
+    /* 방학식 날 돌봄 귀가 명단에서 이 차를 타는 학생 */
+    const cb=BB.find(t=>/겨울방학/.test(t.tn)&&/명단/.test(t.tn)&&/최신/.test(t.tn));
+    if(cb){const R=rowsOf(cb.G),hi=R.findIndex(r=>r.some(c=>/^(이름|성명)$/.test(nz(c))));
+      if(hi>=0){const H=R[hi].map(nz),nc=H.findIndex(x=>/^(이름|성명)$/.test(x)),gc=H.indexOf('학년'),wc=H.findIndex(x=>/귀가방법/.test(x)),tc=H.findIndex(x=>/귀가시각/.test(x));
+        const hit=R.slice(hi+1).filter(r=>wc>=0&&nz(r[wc]).includes(B));
+        const ttl=(R.slice(0,hi).reverse().find(r=>r[0])||[''])[0].replace(/^[■\s]+/,'').replace(/\s*\([^)]*명[^)]*\)\s*$/,'');
+        if(hit.length)h+=`<div class="run">${e(ttl||'방학식 날')} · ${hit.length}명</div>${hit.map(r=>`<div class="stp"><b>${e((gc>=0?r[gc]+' ':'')+r[nc])}</b> <span>${e([tc>=0?r[tc]:'',r[wc]].filter(Boolean).join(' · '))}</span></div>`).join('')}`}}
+  }else h+=`<p class="more">'45인승'이나 '25인승'으로 찾으면 탑승 학생도 보여요.</p>`;
+  h+=vac;const lk=src[2];
+  o.innerHTML=h?`<div class="bb">${h}<p class="more"><a href="${e(lk)}" target="_blank" rel="noopener">${e(src[1])} 열기</a></p></div>`:'';
+  o.querySelectorAll('.dy button').forEach(b=>b.onclick=()=>{BDAY=b.dataset.d;bsrch()});
+  document.getElementById('nr').hidden=!k||!!document.querySelector('#bb li,#bb table,#bb .stp,#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL&&!BB;
+}
+q.addEventListener('input',bsrch);
+
 /* 사람 검색: 공유 자료 목록의 학생 명렬·비상연락망·통학버스 명단 구글 시트를 검색할 때만 읽어 옴. 같은 학생(이름+학년)은 한 카드로 묶음 */
 const PK=d=>['학생 명렬','비상연락망'].includes(d[0])||(d[0]=='통학버스'&&/명단/.test(d[1]));let PPL=null,PPLing=null;
 const nz=x=>String(x||'').replace(/\s+/g,'').trim();
@@ -404,10 +490,10 @@ function people(){
 }
 function psrch(){
   const k=q.value.trim(),o=document.getElementById('pp');
-  const nr=()=>{document.getElementById('nr').hidden=!k||!!document.querySelector('#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||(k.length>=2&&!PPL)};
+  const nr=()=>{document.getElementById('nr').hidden=!k||!!document.querySelector('#bb li,#bb table,#bb .stp,#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||(k.length>=2&&!PPL)};
   /* '4-1'·'4학년 1반' 같은 반 검색은 시간표로, 숫자만 넣을 때는 4자리 이상일 때만 사람을 찾음 */
   const kn=nz(k);
-  if(k.length<2||/^\d(학년)?-?\d?(반)?$/.test(kn)||(/^[\d-]+$/.test(kn)&&kn.replace(/-/g,'').length<4)){o.innerHTML='';nr();return}
+  if(k.length<2||BQ(kn)||/^\d(학년)?-?\d?(반)?$/.test(kn)||(/^[\d-]+$/.test(kn)&&kn.replace(/-/g,'').length<4)){o.innerHTML='';nr();return}
   if(!PPL){o.innerHTML='<p class="more">사람 찾는 중…</p>';nr();people().then(()=>{if(q.value.trim()==k)psrch()});return}
   const kk=nz(k).replace(/-/g,''),keys=new Set(PPL.filter(p=>p.all.includes(kk)).map(p=>p.nm+'|'+p.gr));
   /* 학년을 모르는 줄은 이름만 같으면 묶음 */
@@ -471,7 +557,7 @@ function tsrch(){
     if(mine||extra)h=`<h2>${e(g)}학년 ${e(c)}반 시간표</h2>${mine?table(mine):''}${extra?`<div class="sec">전담·특별실</div><ul class="tl">${extra}</ul>`:''}`;
   }else if(kq!='시간표'){const hit=TT.filter(b=>nz(b.ttl).includes(kq)||nz(b.tab).includes(kq)).slice(0,6);
     if(hit.length)h=hit.map(b=>`<h2>${e(short(b.ttl))}</h2>${table(b)}`).join('')}
-  o.innerHTML=h;document.getElementById('nr').hidden=!k||!!document.querySelector('#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
+  o.innerHTML=h;document.getElementById('nr').hidden=!k||!!document.querySelector('#bb li,#bb table,#bb .stp,#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
 }
 q.addEventListener('input',tsrch);
 
@@ -501,7 +587,7 @@ function asrch(){
   if(!AC){o.innerHTML='';acLoad().then(()=>{if(q.value.trim()==k)asrch()});return}
   const hit=/^(사이트)?(계정|비번|비밀번호|아이디)$|^사이트$/.test(kq)?AC:AC.filter(a=>a.all.includes(kq));
   o.innerHTML=hit.length?`<h2>사이트 계정 ${hit.length}건</h2><ul class="pp">${hit.map(a=>`<li><span class="nm">${a.lk?`<a href="${e(a.lk)}" target="_blank" rel="noopener">${e(a.nm)}</a>`:e(a.nm)}</span>${a.f.map(([l,v])=>`<div class="f"><b>${e(l)}</b><span>${e(v).replace(/\n/g,'<br>')}</span></div>`).join('')}</li>`).join('')}</ul>`:'';
-  document.getElementById('nr').hidden=!k||!!document.querySelector('#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
+  document.getElementById('nr').hidden=!k||!!document.querySelector('#bb li,#bb table,#bb .stp,#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
 }
 q.addEventListener('input',asrch);
 const _cal3=cal;cal=function(){_cal3();week();srch()};
