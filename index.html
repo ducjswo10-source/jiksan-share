@@ -74,6 +74,17 @@ h3.gh::before{content:"";width:10px;height:10px;background:var(--c)}
 .tt tbody th{width:2.4em;color:var(--sub);font-weight:700}
 .tt .td{background:var(--tint);font-weight:700}
 .tl{list-style:none;margin:0 0 6px;padding:0}.tl li{padding:6px 4px;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.5}.tl b{color:var(--line);margin-right:6px}
+.bt{width:100%;border-collapse:collapse;font-size:17px;margin:2px 0 8px}
+.bt td{padding:8px 4px;border-bottom:1px solid var(--rule);line-height:1.4;word-break:keep-all}
+.bt tr:not(.nms) td:nth-child(1){width:3.4em;font-weight:800;color:var(--line)}
+.bt td:nth-child(3){width:4.2em;text-align:right}
+.bt .st td{border-bottom:0;padding-bottom:0;font-weight:700}
+.bt .nms td{padding-top:2px;font-size:16px;line-height:1.6;font-weight:400;color:var(--ink);width:auto;text-align:left}
+.bt .nms b{color:var(--sub);font-weight:700;margin-right:6px}
+.bt .on{background:var(--tint);font-weight:700}
+#bus .sec{margin:12px 0 0;font-size:16px;font-weight:800}
+#bus .mp{display:block;margin:12px 0 0}
+#bus .mp img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
 .pp .more{color:var(--sub);font-size:15px;padding:8px 4px}
 .warn{margin:10px 0 0;padding:2px 0 2px 10px;border-left:4px solid #c0392b;font-size:15px;color:#9b2c20}
 .g{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -94,6 +105,7 @@ a.ic:active{background:var(--tint)}
 <main>
 <input id="q" type="search" placeholder="예) 아이스크림몰, 김여진, 4-1, 연수" aria-label="자료·일정·이름·사이트 계정 찾기">
 <p id="warn" class="warn" hidden></p>
+<div id="bus" class="sr"></div>
 <div id="ac" class="sr"></div>
 <div id="pp" class="sr"></div>
 <div id="tt" class="sr"></div>
@@ -404,10 +416,10 @@ function people(){
 }
 function psrch(){
   const k=q.value.trim(),o=document.getElementById('pp');
-  const nr=()=>{document.getElementById('nr').hidden=!k||!!document.querySelector('#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||(k.length>=2&&!PPL)};
+  const nr=()=>{document.getElementById('nr').hidden=!k||!!document.querySelector('#bus h2,#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||(k.length>=2&&!PPL&&!BQ(nz(k)))};
   /* '4-1'·'4학년 1반' 같은 반 검색은 시간표로, 숫자만 넣을 때는 4자리 이상일 때만 사람을 찾음 */
   const kn=nz(k);
-  if(k.length<2||/^\d(학년)?-?\d?(반)?$/.test(kn)||(/^[\d-]+$/.test(kn)&&kn.replace(/-/g,'').length<4)){o.innerHTML='';nr();return}
+  if(k.length<2||BQ(kn)||/^\d(학년)?-?\d?(반)?$/.test(kn)||(/^[\d-]+$/.test(kn)&&kn.replace(/-/g,'').length<4)){o.innerHTML='';nr();return}
   if(!PPL){o.innerHTML='<p class="more">사람 찾는 중…</p>';nr();people().then(()=>{if(q.value.trim()==k)psrch()});return}
   const kk=nz(k).replace(/-/g,''),keys=new Set(PPL.filter(p=>p.all.includes(kk)).map(p=>p.nm+'|'+p.gr));
   /* 학년을 모르는 줄은 이름만 같으면 묶음 */
@@ -471,7 +483,7 @@ function tsrch(){
     if(mine||extra)h=`<h2>${e(g)}학년 ${e(c)}반 시간표</h2>${mine?table(mine):''}${extra?`<div class="sec">전담·특별실</div><ul class="tl">${extra}</ul>`:''}`;
   }else if(kq!='시간표'){const hit=TT.filter(b=>nz(b.ttl).includes(kq)||nz(b.tab).includes(kq)).slice(0,6);
     if(hit.length)h=hit.map(b=>`<h2>${e(short(b.ttl))}</h2>${table(b)}`).join('')}
-  o.innerHTML=h;document.getElementById('nr').hidden=!k||!!document.querySelector('#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
+  o.innerHTML=h;document.getElementById('nr').hidden=!k||!!document.querySelector('#bus h2,#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
 }
 q.addEventListener('input',tsrch);
 
@@ -501,9 +513,49 @@ function asrch(){
   if(!AC){o.innerHTML='';acLoad().then(()=>{if(q.value.trim()==k)asrch()});return}
   const hit=/^(사이트)?(계정|비번|비밀번호|아이디)$|^사이트$/.test(kq)?AC:AC.filter(a=>a.all.includes(kq));
   o.innerHTML=hit.length?`<h2>사이트 계정 ${hit.length}건</h2><ul class="pp">${hit.map(a=>`<li><span class="nm">${a.lk?`<a href="${e(a.lk)}" target="_blank" rel="noopener">${e(a.nm)}</a>`:e(a.nm)}</span>${a.f.map(([l,v])=>`<div class="f"><b>${e(l)}</b><span>${e(v).replace(/\n/g,'<br>')}</span></div>`).join('')}</li>`).join('')}</ul>`:'';
-  document.getElementById('nr').hidden=!k||!!document.querySelector('#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
+  document.getElementById('nr').hidden=!k||!!document.querySelector('#bus h2,#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
 }
 q.addEventListener('input',asrch);
+
+/* 통학버스 검색: '25인승'·'45인승'·'통학버스'·'노선'이나 정류장 이름을 넣으면 정류장 시각과 노선 지도가 나옴.
+   시각은 공유 자료 모음 시트의 '2027 통학버스 시각(가안)' 탭, 인원과 명단은 자료 목록의 '통학차량 이용 조사' 시트, 지도는 자료 목록에서 제목에 '노선 지도'가 든 그림 */
+let BS=null,BSing=null,BP=[];
+function busLoad(){
+  if(BS||BSing)return BSing;
+  BSing=(async()=>{try{const G=await grab('1LUGAbgt1sDHtnXckc9CM-mPg9amiLnFJX7trOESigWE',2027003,'2027 통학버스 시각(가안)');
+    BS=G.map(r=>r.map(c=>String(c||'').trim())).filter(r=>/인승$/.test(r[0])&&r[2])}catch(e){}
+    try{const d=D.filter(d=>d[0]=='통학버스'&&/이용 조사/.test(d[1])).sort((a,b)=>b[1].localeCompare(a[1]))[0],id=d[2].match(/spreadsheets\/d\/([\w-]+)/)[1],t=await wtabs(id),tn=Object.keys(t).find(n=>/양식/.test(n))||'조사 양식';
+      const G=await grab(id,t[tn],tn),h=G.findIndex(r=>r.some(c=>/^(성명|이름)$/.test(nz(c)))),c=re=>G[h].findIndex(x=>re.test(nz(x)));
+      const n=c(/^(성명|이름)$/),g=c(/학년$/),uc=c(/^등교차량/),us=c(/^등교정류장/),ds=c(/^하교정류장/),dc=[...'월화수목금'].map(w=>c(new RegExp('^하교'+w+'$')));
+      BP=G.slice(h+1).filter(r=>nz(r[n])&&nz(r[0])!='예시').map(r=>({nm:r[n].trim(),gr:nz(r[g]),up:nz(r[uc]),us:nz(r[us]),dn:dc.map(i=>nz(r[i])),ds:nz(r[ds])}))}catch(e){}
+    return BS??=[]})();
+  return BSing;
+}
+/* 한 운행의 한 정류장에 타고 내리는 학생: 하교는 매일이 아니면 요일을 붙임 */
+function riders(car,run,stop){
+  const no=(run.match(/\d차/)||[''])[0],v=nz(car+no),s=nz(stop),at=x=>x&&(s.startsWith(x)||x.startsWith(s)),up=/^등교/.test(run);
+  const a=BP.filter(p=>up?p.up==v&&at(p.us):p.dn.includes(v)&&at(p.ds)).map(p=>({...p,w:up?'':[...'월화수목금'].filter((_,i)=>p.dn[i]==v).join('')}));
+  if(!a.length)return {n:BP.length?'0명':'',h:''};
+  const ds=[...'월화수목금'].map(w=>a.filter(p=>p.w.includes(w)).length),lo=Math.min(...ds),hi=Math.max(...ds);
+  const gs=[...new Set(a.map(p=>p.gr))].sort();
+  return {n:up?a.length+'명':lo==hi?hi+'명':lo+'~'+hi+'명',h:gs.map(g=>`<div><b>${e(g)}학년</b>${a.filter(p=>p.gr==g).map(p=>e(p.nm)+(up||p.w.length==5?'':`(${p.w})`)).join(', ')}</div>`).join('')};
+}
+const BQ=k=>/^(25|45)(인승?)?$|^(통학)?(버스|차량|노선|노선도|정류장)$|^통학$|노선/.test(k);
+function bsrch(){
+  const k=q.value.trim(),o=document.getElementById('bus'),kq=nz(k);
+  if(kq.length<2){o.innerHTML='';return}
+  if(!BS){o.innerHTML='';busLoad().then(()=>{if(q.value.trim()==k)bsrch()});return}
+  const car=(kq.match(/^(25|45)(인승?)?/)||[])[1],all=/^(통학)?(버스|차량|노선|노선도|정류장)|^통학$|노선/.test(kq);
+  const stop=r=>!/^직산초(출발|도착)$/.test(nz(r[2]))&&nz(r[2]).includes(kq);
+  const cars=['25인승','45인승'].filter(c=>car?c==car+'인승':all||BS.some(r=>r[0]==c&&stop(r)));
+  o.innerHTML=cars.map(c=>{
+    const rs=BS.filter(r=>r[0]==c),runs=[...new Set(rs.map(r=>r[1]))].filter(n=>car||all||rs.some(r=>r[1]==n&&stop(r)));
+    const mp=D.filter(d=>d[0]=='통학버스'&&d[1].includes(c)&&/노선 지도/.test(d[1])&&/\.(png|jpe?g)(\?|$)/i.test(d[2]));
+    if(!runs.length&&!mp.length)return '';
+    return `<h2>${c} 통학버스 (2027 가안)</h2>${runs.map(n=>`<div class="sec">${e(n)}</div><table class="bt"><tbody>${rs.filter(r=>r[1]==n).map(r=>{const sc=/^직산초(출발|도착)$/.test(nz(r[2])),w=sc?{n:'',h:''}:riders(c,n,r[2]),on=!car&&!all&&stop(r)?' on':'';return `<tr class="${w.h?'st':''}${on}"><td>${e(r[3])}</td><td>${e(r[2])}</td><td>${w.n}</td></tr>${w.h?`<tr class="nms${on}"><td></td><td colspan="2">${w.h}</td></tr>`:''}`}).join('')}</tbody></table>`).join('')}${mp.map(d=>`<a class="mp" href="${e(d[2])}" target="_blank" rel="noopener"><img src="${e(d[2])}" alt="${e(d[1])}" loading="lazy"></a><p class="sub">지도를 누르면 크게 볼 수 있어요.</p>`).join('')}`}).join('');
+  document.getElementById('nr').hidden=!!document.querySelector('#bus h2,#ac li,#pp li,#tt table,#tt li,#sr li,#list a.ic')||!PPL;
+}
+q.addEventListener('input',bsrch);
 const _cal3=cal;cal=function(){_cal3();week();srch()};
 
 /* 겨울방학 운영 계획 시트: 행사 및 학생 활동, 교직원 동정 */
